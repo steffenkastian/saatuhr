@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PflanzMich – Anbaukalender für Selbstversorger</title>
+  <meta name="description" content="Karteikarten für 67 klassische Garten- und Küchenpflanzen: Aussaat, Pflanzung und Ernte grafisch dargestellt, mit persönlichem Monatsplan und Kalendererinnerungen.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+
+  <header class="kopf" data-kopf></header>
+
+  <main data-inhalt>
+
+    <section class="hero">
+      <div class="wrap">
+        <h1>Was gehört diesen Monat in die Erde?</h1>
+        <p class="hero-lead">
+          PflanzMich ist ein Anbaukalender für Selbstversorger. Jede Pflanze hat eine
+          Karteikarte mit allem, was zählt – und einen Jahresverlauf, der überall
+          gleich aufgebaut ist: vorziehen, aussäen, pflanzen, ernten. Wähle deine
+          Pflanzen aus und du bekommst einen persönlichen Monatsplan und
+          Erinnerungen für deinen Kalender.
+        </p>
+        <div class="hero-zahlen" id="hero-zahlen"></div>
+        <div class="knopf-reihe" style="margin-top:26px">
+          <a class="knopf knopf-primaer" href="monat.html">📅 Was ist diesen Monat zu tun?</a>
+          <a class="knopf knopf-still" href="garten.html">🌱 Mein Garten</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter">
+      <div class="wrap">
+        <div class="filter-inner" id="filter-inner"></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="legende" style="margin:-10px 0 20px"></div>
+      <div class="raster" id="raster"></div>
+    </div>
+
+  </main>
+
+  <footer class="fuss" data-fuss></footer>
+
+  <script src="js/kern.js"></script>
+  <script src="js/daten.js"></script>
+  <script src="js/zeitleiste.js"></script>
+  <script src="js/bausteine.js"></script>
+  <script src="js/kalender.js"></script>
+  <script src="js/seite-index.js"></script>
+  <script>PM.seiteStarten('index', PM.seiteIndex);</script>
+
+</body>
+</html>

@@ -1,0 +1,1714 @@
+{
+  "version": "1.0",
+  "stand": "2026-08",
+  "region": "Deutschland, Klimazone 7–8. In milden Weinbaulagen ca. 2 Wochen früher, in rauen Mittelgebirgslagen ca. 2 Wochen später.",
+  "zeitformat": {
+    "erklaerung": "Alle Zeitangaben sind Monatszahlen. Bei 'von' bedeutet eine ganze Zahl den Monatsanfang, x.5 die Monatsmitte. Bei 'bis' bedeutet eine ganze Zahl das Monatsende, x.5 die Monatsmitte.",
+    "beispiel": "{ \"von\": 3.5, \"bis\": 5 } heißt: von Mitte März bis Ende Mai",
+    "jahreswechsel": "Zeiträume über den Jahreswechsel werden als zwei Einträge angegeben, z. B. [{\"von\":10,\"bis\":12},{\"von\":1,\"bis\":3}]"
+  },
+  "monatsaufgaben": {
+    "1": ["Saatgut sichten, Keimfähigkeit alter Tüten mit einer Keimprobe auf feuchtem Papier testen.", "Beetplan und Fruchtfolge für das Jahr festlegen.", "Obstgehölze bei frostfreiem Wetter schneiden.", "Wintergemüse im Beet bei strengem Frost mit Vlies schützen."],
+    "2": ["Erste Anzucht auf der Fensterbank: Paprika, Chili, Aubergine, Knollensellerie.", "Frühbeet oder Hochbeet mit Folie vorwärmen.", "Beerensträucher schneiden, bevor sie austreiben.", "Kompost umsetzen und sieben."],
+    "3": ["Hauptmonat der Anzucht: Tomaten, Kohlarten, Salate, Porree.", "Erste Direktsaaten unter Vlies: Radieschen, Möhren, Spinat, Erbsen.", "Beete lockern und mit reifem Kompost versorgen.", "Kartoffeln hell und kühl zum Vorkeimen stellen."],
+    "4": ["Direktsaat im Freiland startet richtig: Möhren, Rote Bete, Mangold, Salate.", "Kartoffeln legen (ab Mitte April).", "Jungpflanzen abhärten: tagsüber nach draußen stellen.", "Erste Unkrautkur – jetzt geht es noch leicht."],
+    "5": ["Nach den Eisheiligen (Mitte Mai) alles Frostempfindliche auspflanzen: Tomate, Gurke, Zucchini, Kürbis, Bohnen.", "Kartoffeln anhäufeln.", "Regelmäßig hacken und mulchen.", "Schneckenkontrolle – besonders bei Salat und Jungpflanzen."],
+    "6": ["Tomaten ausgeizen und aufbinden.", "Nachsaat für die Herbsternte: Buschbohnen, Salat, Fenchel.", "Erdbeeren nach der Ernte ausputzen, Ausläufer für neue Pflanzen ziehen.", "Gleichmäßig gießen – morgens, direkt an die Wurzel."],
+    "7": ["Zweite Saatwelle für den Winter: Grünkohl, Endivie, Winterrettich, Herbstrübe.", "Starkzehrer nachdüngen (Brennnesseljauche, Hornmehl).", "Knoblauch und Zwiebeln ernten und trocknen.", "Lücken im Beet sofort neu belegen."],
+    "8": ["Feldsalat, Winterspinat und Winterportulak für die Winterernte säen.", "Tomaten entspitzen, damit die Früchte noch ausreifen.", "Erdbeeren für das nächste Jahr pflanzen.", "Gründüngung auf abgeernteten Flächen einsäen (Phacelia, Senf)."],
+    "9": ["Haupterntemonat: einlagern, einkochen, fermentieren.", "Knoblauch und Winterzwiebeln stecken.", "Feldsalat nachsäen, letzte Chance für Winterspinat.", "Kürbis vor dem ersten Frost ernten und nachreifen lassen."],
+    "10": ["Wurzelgemüse ernten und einmieten, Kohl draußen stehen lassen – Frost verbessert den Geschmack.", "Beete abräumen und mit Laub oder Gründüngung abdecken, nie nackt lassen.", "Rhabarber und Beerenobst pflanzen.", "Vlies und Wintervorrat bereitlegen."],
+    "11": ["Letzte Ernte von Rosenkohl, Grünkohl, Porree, Pastinake.", "Obstbäume pflanzen (wurzelnackte Ware).", "Werkzeug reinigen, ölen und einlagern.", "Kompost mit Laub aufsetzen."],
+    "12": ["Ernte aus dem Winterbeet: Feldsalat, Grünkohl, Porree, Rosenkohl.", "Saatgut für die neue Saison bestellen.", "Gartentagebuch auswerten: was lief gut, was nicht?", "Vogelfutter und Nisthilfen kontrollieren."]
+  },
+  "pflanzen": [
+    {
+      "id": "tomate", "name": "Tomate", "botanisch": "Solanum lycopersicum", "emoji": "🍅",
+      "kategorie": "Fruchtgemüse", "familie": "Nachtschattengewächse", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Die Königin des Selbstversorgerbeets. Braucht Wärme, ein Dach über dem Kopf und viel zu fressen.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 7, "bis": 10 }]
+      },
+      "standort": "Vollsonnig und regengeschützt (Tomatenhaus, Vordach)", "boden": "Tiefgründig, humos, gleichmäßig feucht", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "0,5–1 cm", "keimdauer": "6–14 Tage", "keimtemperatur": "20–24 °C", "lichtkeimer": false,
+      "abstand": "60 × 50 cm", "kulturdauer": "100–130 Tage", "ertrag": "3–5 kg je Pflanze", "lagerung": "Nicht im Kühlschrank – bei 12–16 °C lagern, grüne Früchte im Haus nachreifen lassen",
+      "ernteinfo": "Voll durchgefärbt und leicht weich pflücken. Der Stielansatz löst sich dann von selbst.",
+      "nachbarn_gut": ["Basilikum", "Petersilie", "Möhre", "Knoblauch", "Kapuzinerkresse"],
+      "nachbarn_schlecht": ["Kartoffel", "Gurke", "Erbse", "Fenchel"],
+      "aufgaben": [
+        { "titel": "Ausgeizen", "von": 6, "bis": 9, "text": "Seitentriebe in den Blattachseln wöchentlich ausbrechen, solange sie klein sind. Stabtomaten eintriebig ziehen." },
+        { "titel": "Aufbinden", "von": 6, "bis": 8, "text": "Triebe locker an Stab oder Schnur führen, bevor sie abknicken." },
+        { "titel": "Entspitzen", "von": 8, "bis": 8.5, "text": "Spitze über dem 5.–6. Blütenstand kappen, damit die vorhandenen Früchte noch ausreifen." }
+      ],
+      "tipps": [
+        "Tief pflanzen: die unteren Blätter entfernen und den Stängel bis zur Hälfte eingraben – er bildet zusätzliche Wurzeln.",
+        "Blätter trocken halten. Nässe auf dem Laub ist der Hauptgrund für Kraut- und Braunfäule.",
+        "Nie ins Beet nach Kartoffeln – beide teilen sich dieselben Krankheiten."
+      ]
+    },
+    {
+      "id": "paprika", "name": "Paprika", "botanisch": "Capsicum annuum", "emoji": "🫑",
+      "kategorie": "Fruchtgemüse", "familie": "Nachtschattengewächse", "schwierigkeit": 3, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Braucht die längste Vorkultur von allen. Wer im Februar anfängt, erntet ab Juli.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2, "bis": 3 }],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 7.5, "bis": 10 }]
+      },
+      "standort": "Vollsonnig, warm, windgeschützt – im Gewächshaus deutlich ertragreicher", "boden": "Humos, locker, warm", "wasser": 2, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "0,5 cm", "keimdauer": "10–21 Tage", "keimtemperatur": "24–28 °C", "lichtkeimer": false,
+      "abstand": "50 × 40 cm", "kulturdauer": "150–180 Tage", "ertrag": "1–2 kg je Pflanze", "lagerung": "2–3 Wochen bei 8–10 °C, gut zum Einfrieren in Streifen",
+      "ernteinfo": "Grün geerntet ist Paprika früher verfügbar, ausgefärbt (rot/gelb) deutlich süßer und vitaminreicher.",
+      "nachbarn_gut": ["Basilikum", "Tomate", "Zwiebel", "Möhre"],
+      "nachbarn_schlecht": ["Erbse", "Fenchel", "Rote Bete"],
+      "aufgaben": [
+        { "titel": "Königsblüte entfernen", "von": 5.5, "bis": 6.5, "text": "Die erste Blüte in der ersten Triebgabel ausbrechen – die Pflanze verzweigt danach kräftiger und trägt insgesamt mehr." },
+        { "titel": "Stützen", "von": 7, "bis": 9, "text": "Der Fruchtbehang wird schwer, Triebe brechen leicht. Rechtzeitig anbinden." }
+      ],
+      "tipps": [
+        "Keimt nur zuverlässig über 24 °C – eine Heizmatte oder der Platz über dem Heizkörper hilft enorm.",
+        "Nicht direkt neben Chili anbauen, wenn eigenes Saatgut geerntet werden soll: die beiden kreuzen sich.",
+        "Gleichmäßig gießen – Trockenstress führt zu Blütenendfäule."
+      ]
+    },
+    {
+      "id": "chili", "name": "Chili", "botanisch": "Capsicum annuum / chinense", "emoji": "🌶️",
+      "kategorie": "Fruchtgemüse", "familie": "Nachtschattengewächse", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Wie Paprika, nur anspruchsloser – und im Topf auf dem Balkon bestens aufgehoben.",
+      "zeiten": {
+        "vorziehen": [{ "von": 1.5, "bis": 3 }],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 7.5, "bis": 10.5 }]
+      },
+      "standort": "Vollsonnig und warm, auch im Kübel", "boden": "Locker, humos, durchlässig", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "0,5 cm", "keimdauer": "10–25 Tage", "keimtemperatur": "24–28 °C", "lichtkeimer": false,
+      "abstand": "40 × 40 cm", "kulturdauer": "150–200 Tage", "ertrag": "0,5–1,5 kg je Pflanze", "lagerung": "Hervorragend zu trocknen, einzufrieren oder als Paste einzulegen",
+      "ernteinfo": "Die Schärfe steigt mit der Reife. Regelmäßiges Pflücken regt neue Blüten an.",
+      "nachbarn_gut": ["Basilikum", "Tomate", "Zwiebel"],
+      "nachbarn_schlecht": ["Fenchel", "Erbse"],
+      "aufgaben": [
+        { "titel": "Überwintern", "von": 10, "bis": 10.5, "text": "Chili ist mehrjährig: kräftig zurückschneiden und bei 10–15 °C hell überwintern. Im Folgejahr trägt die Pflanze deutlich früher." }
+      ],
+      "tipps": [
+        "Sehr scharfe Sorten der Art C. chinense (Habanero) brauchen noch länger – schon im Januar aussäen.",
+        "Zum Trocknen an einer Schnur auffädeln und luftig aufhängen."
+      ]
+    },
+    {
+      "id": "aubergine", "name": "Aubergine", "botanisch": "Solanum melongena", "emoji": "🍆",
+      "kategorie": "Fruchtgemüse", "familie": "Nachtschattengewächse", "schwierigkeit": 3, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Der Wärmehungrigste im Beet. Im Freiland eine Wette, im Gewächshaus ein Selbstläufer.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2, "bis": 3.5 }],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 8, "bis": 10 }]
+      },
+      "standort": "Vollsonnig, sehr warm, am besten Gewächshaus oder Folientunnel", "boden": "Nährstoffreich, humos, warm", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1 cm", "keimdauer": "10–20 Tage", "keimtemperatur": "24–28 °C", "lichtkeimer": false,
+      "abstand": "60 × 50 cm", "kulturdauer": "160–190 Tage", "ertrag": "4–6 Früchte je Pflanze", "lagerung": "Nur etwa eine Woche bei 10–12 °C, besser frisch verarbeiten",
+      "ernteinfo": "Ernten, solange die Schale glänzt. Wird sie stumpf, ist die Frucht überreif und bitter.",
+      "nachbarn_gut": ["Basilikum", "Bohnenkraut", "Zwiebel"],
+      "nachbarn_schlecht": ["Kartoffel", "Erbse", "Fenchel"],
+      "aufgaben": [
+        { "titel": "Fruchtansatz begrenzen", "von": 7, "bis": 9, "text": "Auf 4–6 Früchte je Pflanze begrenzen, weitere Blüten entfernen – sonst reift nichts richtig aus." }
+      ],
+      "tipps": [
+        "Spinnmilben sind der Hauptfeind – für Luftfeuchte sorgen und Blattunterseiten kontrollieren.",
+        "Ohne Gewächshaus lohnt sich eine kleinfrüchtige, frühe Sorte."
+      ]
+    },
+    {
+      "id": "gurke", "name": "Gurke", "botanisch": "Cucumis sativus", "emoji": "🥒",
+      "kategorie": "Fruchtgemüse", "familie": "Kürbisgewächse", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Salatgurke ins Gewächshaus, Einlegegurke ins Freiland. Beide hassen kalte Füße.",
+      "zeiten": {
+        "vorziehen": [{ "von": 4, "bis": 5 }],
+        "direktsaat": [{ "von": 5.5, "bis": 6.5 }],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 7, "bis": 10 }]
+      },
+      "standort": "Sonnig bis halbschattig, warm und windgeschützt", "boden": "Humusreich, locker, gleichmäßig feucht", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "2–3 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "20–24 °C", "lichtkeimer": false,
+      "abstand": "Freiland 100 × 40 cm, am Spalier 30 cm", "kulturdauer": "60–70 Tage", "ertrag": "10–20 Früchte je Pflanze", "lagerung": "Etwa eine Woche bei 12–15 °C, nicht neben Tomaten (Ethylen)",
+      "ernteinfo": "Alle 2–3 Tage durchpflücken. Jede ausreifende Frucht bremst den Neuansatz.",
+      "nachbarn_gut": ["Dill", "Buschbohne", "Zwiebel", "Kohlrabi", "Kopfsalat"],
+      "nachbarn_schlecht": ["Tomate", "Kartoffel", "Radieschen"],
+      "aufgaben": [
+        { "titel": "Ranken hochleiten", "von": 6, "bis": 8, "text": "Triebe regelmäßig an Schnur oder Netz führen – hängende Früchte bleiben sauber und gerade." },
+        { "titel": "Nachdüngen", "von": 7, "bis": 8, "text": "Bei Vollertrag alle zwei Wochen mit Brennnesseljauche oder Kompost nachversorgen." }
+      ],
+      "tipps": [
+        "Nie mit kaltem Wasser gießen – die Wurzeln reagieren empfindlich und die Pflanze stockt.",
+        "Bitterstoffe entstehen durch Stress: Trockenheit, Kälte, unregelmäßiges Gießen.",
+        "Veredelte Pflanzen sind im Freiland deutlich robuster."
+      ]
+    },
+    {
+      "id": "zucchini", "name": "Zucchini", "botanisch": "Cucurbita pepo", "emoji": "🥬",
+      "kategorie": "Fruchtgemüse", "familie": "Kürbisgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Anfängerpflanze mit Ansage: zwei Pflanzen reichen für eine ganze Familie. Wirklich.",
+      "zeiten": {
+        "vorziehen": [{ "von": 4.5, "bis": 5 }],
+        "direktsaat": [{ "von": 5.5, "bis": 6.5 }],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 6.5, "bis": 10 }]
+      },
+      "standort": "Vollsonnig, viel Platz", "boden": "Sehr nährstoffreich, gern direkt auf dem Komposthaufen", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "2–3 cm", "keimdauer": "5–10 Tage", "keimtemperatur": "18–22 °C", "lichtkeimer": false,
+      "abstand": "100 × 100 cm", "kulturdauer": "50–60 Tage", "ertrag": "10–20 Früchte je Pflanze", "lagerung": "Etwa zwei Wochen kühl; groß gewachsene Früchte als Sommerkürbis mehrere Wochen",
+      "ernteinfo": "Bei 15–20 cm Länge ernten. Alle 2–3 Tage kontrollieren, sonst hat man Baseballschläger.",
+      "nachbarn_gut": ["Buschbohne", "Zwiebel", "Zuckermais", "Kapuzinerkresse"],
+      "nachbarn_schlecht": ["Kartoffel", "Gurke"],
+      "aufgaben": [
+        { "titel": "Konsequent durchpflücken", "von": 7, "bis": 9, "text": "Ausgereifte Früchte stoppen die Blütenbildung komplett – lieber einmal zu oft ernten." },
+        { "titel": "Mehltau kontrollieren", "von": 8, "bis": 9, "text": "Befallene Blätter entfernen und für Luft zwischen den Pflanzen sorgen." }
+      ],
+      "tipps": [
+        "Die Blüten sind essbar – männliche Blüten (langer dünner Stiel) ernten, weibliche für Früchte stehen lassen.",
+        "Bei kühlem Wetter fehlen Bestäuber: mit einem Pinsel von Hand nachhelfen.",
+        "Zucchini aus eigener Saatgutvermehrung nie essen, wenn sie bitter schmeckt – Cucurbitacine sind giftig."
+      ]
+    },
+    {
+      "id": "kuerbis", "name": "Kürbis", "botanisch": "Cucurbita maxima / moschata", "emoji": "🎃",
+      "kategorie": "Fruchtgemüse", "familie": "Kürbisgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Der beste Wintervorrat überhaupt: monatelang lagerfähig, ohne Strom, ohne Einkochen.",
+      "zeiten": {
+        "vorziehen": [{ "von": 4.5, "bis": 5 }],
+        "direktsaat": [{ "von": 5.5, "bis": 6 }],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 9, "bis": 10.5 }]
+      },
+      "standort": "Vollsonnig, sehr viel Platz (bis 4 m² je Pflanze)", "boden": "Tiefgründig, sehr nährstoffreich, Kompostbeet ideal", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "3 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "20–24 °C", "lichtkeimer": false,
+      "abstand": "150 × 100 cm", "kulturdauer": "110–140 Tage", "ertrag": "2–5 Früchte je Pflanze", "lagerung": "3–7 Monate bei 12–15 °C, trocken und luftig – der Stiel muss dranbleiben",
+      "ernteinfo": "Reif, wenn der Stiel verholzt ist und die Frucht beim Klopfen hohl klingt. Unbedingt vor dem ersten Frost ernten.",
+      "nachbarn_gut": ["Zuckermais", "Buschbohne", "Kapuzinerkresse", "Dill"],
+      "nachbarn_schlecht": ["Kartoffel", "Gurke"],
+      "aufgaben": [
+        { "titel": "Früchte unterlegen", "von": 8, "bis": 9, "text": "Ein Brett oder Stroh unter die Frucht legen, damit sie nicht auf feuchter Erde fault." },
+        { "titel": "Nachreifen lassen", "von": 10, "bis": 10.5, "text": "Nach der Ernte 2–3 Wochen warm nachreifen lassen – das härtet die Schale und verlängert die Lagerzeit deutlich." }
+      ],
+      "tipps": [
+        "Hokkaido muss nicht geschält werden – die praktischste Sorte für die Küche.",
+        "Ab August nur noch 2–3 Früchte je Pflanze stehen lassen, damit sie sicher ausreifen.",
+        "Beim Ernten immer ein langes Stielstück dranlassen, nie abreißen."
+      ]
+    },
+    {
+      "id": "zuckermais", "name": "Zuckermais", "botanisch": "Zea mays saccharata", "emoji": "🌽",
+      "kategorie": "Fruchtgemüse", "familie": "Süßgräser", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Muss im Block gepflanzt werden, sonst gibt es Kolben mit Zahnlücken.",
+      "zeiten": {
+        "vorziehen": [{ "von": 4, "bis": 4.5 }],
+        "direktsaat": [{ "von": 5, "bis": 6 }],
+        "pflanzen": [{ "von": 5.5, "bis": 6 }],
+        "ernte": [{ "von": 8, "bis": 9.5 }]
+      },
+      "standort": "Vollsonnig, windgeschützt", "boden": "Humos, nährstoffreich, gut durchlüftet", "wasser": 2, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "3–4 cm", "keimdauer": "8–12 Tage", "keimtemperatur": "12–16 °C", "lichtkeimer": false,
+      "abstand": "40 × 40 cm im Block", "kulturdauer": "90–110 Tage", "ertrag": "1–2 Kolben je Pflanze", "lagerung": "Sofort verwenden – der Zucker wandelt sich innerhalb von Stunden in Stärke um",
+      "ernteinfo": "Reif, wenn die Fäden braun sind und aus einem angedrückten Korn milchiger Saft austritt.",
+      "nachbarn_gut": ["Stangenbohne", "Kürbis", "Zucchini"],
+      "nachbarn_schlecht": ["Rote Bete", "Knollensellerie"],
+      "aufgaben": [
+        { "titel": "Anhäufeln", "von": 6.5, "bis": 7, "text": "Erde an die Stängelbasis häufeln – das fördert Stützwurzeln und schützt vor Windwurf." }
+      ],
+      "tipps": [
+        "Immer als Block von mindestens 4 × 4 Pflanzen setzen – Mais wird vom Wind bestäubt.",
+        "Klassische Milpa: Mais als Stütze, Stangenbohne als Stickstoffquelle, Kürbis als Bodendecker.",
+        "Nicht neben Popcorn- oder Futtermais säen – die Kreuzung verdirbt den Geschmack."
+      ]
+    },
+    {
+      "id": "weisskohl", "name": "Weißkohl", "botanisch": "Brassica oleracea var. capitata", "emoji": "🥬",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Das Rückgrat der Wintervorräte – roh, gekocht und vor allem als Sauerkraut.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4.5 }],
+        "direktsaat": [{ "von": 4, "bis": 5 }],
+        "pflanzen": [{ "von": 4.5, "bis": 6 }],
+        "ernte": [{ "von": 7, "bis": 11 }]
+      },
+      "standort": "Sonnig, luftig", "boden": "Schwer, nährstoffreich, kalkhaltig, gleichmäßig feucht", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "60 × 50 cm", "kulturdauer": "120–170 Tage", "ertrag": "2–4 kg je Kopf", "lagerung": "Späte Sorten 3–5 Monate bei 0–4 °C, oder als Sauerkraut fermentiert praktisch unbegrenzt",
+      "ernteinfo": "Ernten, wenn der Kopf fest ist und sich nicht mehr eindrücken lässt. Mit dem Messer knapp über dem Strunk abschneiden.",
+      "nachbarn_gut": ["Buschbohne", "Kopfsalat", "Tomate", "Dill", "Ringelblume"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "Erdbeere", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Kohlweißling kontrollieren", "von": 5.5, "bis": 9, "text": "Blattunterseiten wöchentlich nach gelben Eigelegen absuchen. Ein Kulturschutznetz ab dem Pflanztag spart die ganze Arbeit." },
+        { "titel": "Anhäufeln", "von": 6, "bis": 7, "text": "Erde an den Strunk häufeln – gibt Standfestigkeit und neue Wurzeln." },
+        { "titel": "Nachdüngen", "von": 6.5, "bis": 8, "text": "Kohl ist gefräßig: zur Kopfbildung mit Kompost oder Hornmehl nachversorgen." }
+      ],
+      "tipps": [
+        "Mindestens 4 Jahre Anbaupause auf derselben Fläche – sonst droht Kohlhernie.",
+        "Kohlkragen aus Pappe um den Strunk schützt vor der Kohlfliege.",
+        "Für Sauerkraut späte, festköpfige Sorten wählen."
+      ]
+    },
+    {
+      "id": "rotkohl", "name": "Rotkohl", "botanisch": "Brassica oleracea var. capitata f. rubra", "emoji": "🥬",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Kulturführung wie Weißkohl, nur mit Farbe – und noch etwas lagerfähiger.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4.5 }],
+        "direktsaat": [{ "von": 4, "bis": 5 }],
+        "pflanzen": [{ "von": 4.5, "bis": 6 }],
+        "ernte": [{ "von": 8, "bis": 11 }]
+      },
+      "standort": "Sonnig, luftig", "boden": "Nährstoffreich, kalkhaltig, humos", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "60 × 50 cm", "kulturdauer": "140–170 Tage", "ertrag": "1,5–3 kg je Kopf", "lagerung": "4–6 Monate im kühlen Keller",
+      "ernteinfo": "Vor starkem Dauerfrost ernten. Der Kopf muss fest und geschlossen sein.",
+      "nachbarn_gut": ["Buschbohne", "Kopfsalat", "Spinat", "Dill"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Kohlweißling kontrollieren", "von": 5.5, "bis": 9, "text": "Netz auflegen oder Eigelege regelmäßig absuchen." },
+        { "titel": "Nachdüngen", "von": 6.5, "bis": 8, "text": "Zur Kopfbildung mit Kompost nachversorgen." }
+      ],
+      "tipps": [
+        "Ein Schuss Essig oder Apfel beim Kochen erhält die rote Farbe.",
+        "Anbaupause von 4 Jahren für alle Kohlarten einhalten."
+      ]
+    },
+    {
+      "id": "wirsing", "name": "Wirsing", "botanisch": "Brassica oleracea var. sabauda", "emoji": "🥬",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Der frostharte, feine Kohl. Winterwirsing steht bis Februar draußen im Beet.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 6 }],
+        "direktsaat": [{ "von": 4, "bis": 6 }],
+        "pflanzen": [{ "von": 4.5, "bis": 7 }],
+        "ernte": [{ "von": 7, "bis": 12 }, { "von": 1, "bis": 2 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Nährstoffreich, feucht, kalkhaltig", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "50 × 50 cm", "kulturdauer": "100–150 Tage", "ertrag": "1–2 kg je Kopf", "lagerung": "Winterernte direkt aus dem Beet – die beste Lagerung überhaupt",
+      "ernteinfo": "Nach Frost schmeckt Winterwirsing milder und süßer. Nach Bedarf einzeln ernten.",
+      "nachbarn_gut": ["Buschbohne", "Kopfsalat", "Erbse", "Tomate"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Kulturschutznetz auflegen", "von": 5, "bis": 9, "text": "Schützt gleichzeitig vor Kohlweißling, Kohlfliege und Erdflöhen." },
+        { "titel": "Winterschutz", "von": 11, "bis": 12, "text": "Bei strengem Dauerfrost mit Vlies oder Reisig abdecken." }
+      ],
+      "tipps": [
+        "Winterwirsing im Juni säen, Sommerwirsing im März vorziehen.",
+        "Frost ist kein Problem, sondern Geschmacksverbesserer."
+      ]
+    },
+    {
+      "id": "blumenkohl", "name": "Blumenkohl", "botanisch": "Brassica oleracea var. botrytis", "emoji": "🥦",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 3, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Der Diva unter den Kohlarten: jeder Trockenstress kostet direkt Kopfgröße.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2.5, "bis": 6 }],
+        "direktsaat": [{ "von": 4, "bis": 6 }],
+        "pflanzen": [{ "von": 4, "bis": 7 }],
+        "ernte": [{ "von": 6, "bis": 11 }]
+      },
+      "standort": "Sonnig, gleichmäßig warm", "boden": "Tiefgründig, humos, sehr nährstoffreich, immer feucht", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "50 × 50 cm", "kulturdauer": "80–120 Tage", "ertrag": "0,8–1,5 kg je Kopf", "lagerung": "Nur 1–2 Wochen im Kühlschrank, dafür bestens zum Einfrieren geeignet",
+      "ernteinfo": "Ernten, solange die Röschen fest geschlossen sind. Wird die Blume körnig, ist sie überständig.",
+      "nachbarn_gut": ["Buschbohne", "Kopfsalat", "Spinat", "Sellerie"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Blume beschatten", "von": 6, "bis": 9, "text": "Sobald sich der Kopf zeigt, ein paar Außenblätter darüber knicken – sonst wird die Blume gelb." },
+        { "titel": "Gleichmäßig wässern", "von": 5.5, "bis": 9, "text": "Wichtigste Regel bei Blumenkohl: nie austrocknen lassen, sonst bleibt der Kopf klein." }
+      ],
+      "tipps": [
+        "Ein Stopp im Wachstum lässt sich nicht aufholen – lieber weniger Pflanzen, dafür gut versorgt.",
+        "Romanesco und Sommerblumenkohl gleich kultivieren."
+      ]
+    },
+    {
+      "id": "brokkoli", "name": "Brokkoli", "botanisch": "Brassica oleracea var. italica", "emoji": "🥦",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Nach dem Haupttrieb kommen wochenlang Seitentriebe nach – der Dauerläufer im Kohlbeet.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 6 }],
+        "direktsaat": [{ "von": 4, "bis": 6.5 }],
+        "pflanzen": [{ "von": 4.5, "bis": 7 }],
+        "ernte": [{ "von": 6, "bis": 11 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, nährstoffreich, gleichmäßig feucht", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "5–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "50 × 45 cm", "kulturdauer": "70–100 Tage", "ertrag": "0,4–0,8 kg je Pflanze", "lagerung": "Wenige Tage frisch, sehr gut zum Einfrieren (kurz blanchieren)",
+      "ernteinfo": "Haupttrieb ernten, solange die Knospen fest geschlossen und dunkelgrün sind – gelbe Blüten bedeuten: zu spät.",
+      "nachbarn_gut": ["Kopfsalat", "Buschbohne", "Sellerie", "Dill"],
+      "nachbarn_schlecht": ["Zwiebel", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Seitentriebe ernten", "von": 7, "bis": 10, "text": "Nach dem Haupttrieb bilden sich kleinere Seitenröschen – über Wochen weiter durchernten." },
+        { "titel": "Netz kontrollieren", "von": 5.5, "bis": 9, "text": "Kohlweißling und Mehlige Kohlblattlaus im Blick behalten." }
+      ],
+      "tipps": [
+        "Nicht zu spät ernten: bei Hitze schießt Brokkoli innerhalb weniger Tage in die Blüte.",
+        "Die Stiele sind genauso essbar wie die Röschen – einfach schälen."
+      ]
+    },
+    {
+      "id": "rosenkohl", "name": "Rosenkohl", "botanisch": "Brassica oleracea var. gemmifera", "emoji": "🥬",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Steht den ganzen Winter im Beet und wird mit jedem Frost besser. Lange Kulturzeit, dafür kaum Arbeit.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4.5 }],
+        "direktsaat": [{ "von": 4, "bis": 5 }],
+        "pflanzen": [{ "von": 5, "bis": 6.5 }],
+        "ernte": [{ "von": 10, "bis": 12 }, { "von": 1, "bis": 2 }]
+      },
+      "standort": "Sonnig, luftig, windgeschützt", "boden": "Fest, nährstoffreich, kalkhaltig", "wasser": 2, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "60 × 50 cm", "kulturdauer": "180–210 Tage", "ertrag": "0,5–1 kg je Pflanze", "lagerung": "Am besten am Strunk im Beet lassen und nach Bedarf ernten",
+      "ernteinfo": "Von unten nach oben ernten, sobald die Röschen fest sind. Nach dem ersten Frost schmecken sie deutlich süßer.",
+      "nachbarn_gut": ["Kopfsalat", "Spinat", "Buschbohne", "Erbse"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Nicht zu viel Stickstoff", "von": 7, "bis": 8, "text": "Zu üppige Düngung im Sommer führt zu lockeren, nicht schließenden Röschen." },
+        { "titel": "Entspitzen", "von": 9, "bis": 9.5, "text": "Die Triebspitze kappen – die Kraft geht dann in die Röschen und sie reifen gleichmäßiger." }
+      ],
+      "tipps": [
+        "Boden fest antreten – lockerer Boden gibt schlechte Röschen.",
+        "Der Klassiker unter den Wintergemüsen: Ernte, wenn sonst nichts mehr wächst."
+      ]
+    },
+    {
+      "id": "gruenkohl", "name": "Grünkohl", "botanisch": "Brassica oleracea var. sabellica", "emoji": "🥬",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Robust, gesund, frosthart bis −15 °C. Das ehrlichste Wintergemüse, das es gibt.",
+      "zeiten": {
+        "vorziehen": [{ "von": 5, "bis": 6.5 }],
+        "direktsaat": [{ "von": 5, "bis": 7 }],
+        "pflanzen": [{ "von": 6.5, "bis": 8 }],
+        "ernte": [{ "von": 10, "bis": 12 }, { "von": 1, "bis": 3 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Anspruchslos, humos, kalkhaltig", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "5–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "50 × 50 cm", "kulturdauer": "150–180 Tage", "ertrag": "0,5–1,5 kg je Pflanze", "lagerung": "Im Beet stehen lassen und blattweise ernten, sehr gut einzufrieren",
+      "ernteinfo": "Immer die unteren Blätter ernten, die Triebspitze stehen lassen – die Pflanze wächst weiter.",
+      "nachbarn_gut": ["Kopfsalat", "Erbse", "Buschbohne", "Spinat"],
+      "nachbarn_schlecht": ["Zwiebel", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Erste Ernte nach Frost", "von": 11, "bis": 12, "text": "Traditionell nach dem ersten Frost ernten – die Stärke wandelt sich dann in Zucker um." }
+      ],
+      "tipps": [
+        "Die anspruchsloseste Kohlart – ideal für den Einstieg.",
+        "Auch als Baby-Leaf im Salat verwendbar, wenn man junge Blätter erntet.",
+        "Der Frostgeschmack lässt sich mit einer Nacht im Gefrierfach imitieren."
+      ]
+    },
+    {
+      "id": "kohlrabi", "name": "Kohlrabi", "botanisch": "Brassica oleracea var. gongylodes", "emoji": "🥬",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Schnell, unkompliziert, lückenfüllend – von März bis September pflanzbar.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2.5, "bis": 6 }],
+        "direktsaat": [{ "von": 4, "bis": 7 }],
+        "pflanzen": [{ "von": 3.5, "bis": 8 }],
+        "ernte": [{ "von": 5, "bis": 11 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, locker, gleichmäßig feucht", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1–1,5 cm", "keimdauer": "5–10 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "30 × 30 cm", "kulturdauer": "50–70 Tage", "ertrag": "0,2–0,5 kg je Knolle", "lagerung": "2–3 Wochen im Kühlschrank, Herbstsorten mehrere Monate im Sandbeet",
+      "ernteinfo": "Bei tennisballgroßer Knolle ernten. Zu spät geerntet wird sie holzig und platzt auf.",
+      "nachbarn_gut": ["Kopfsalat", "Buschbohne", "Gurke", "Spinat"],
+      "nachbarn_schlecht": ["Zwiebel", "andere Kohlarten"],
+      "aufgaben": [
+        { "titel": "Gleichmäßig gießen", "von": 5, "bis": 9, "text": "Unregelmäßige Wasserversorgung lässt die Knollen aufplatzen." }
+      ],
+      "tipps": [
+        "Nicht zu tief pflanzen – die Knolle sitzt oberirdisch.",
+        "Die jungen Blätter sind essbar und schmecken wie milder Kohl.",
+        "Perfekt als Zwischenkultur in Lücken im Beet."
+      ]
+    },
+    {
+      "id": "pak-choi", "name": "Pak Choi", "botanisch": "Brassica rapa subsp. chinensis", "emoji": "🥬",
+      "kategorie": "Kohlgewächse", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "In sechs Wochen erntereif – der schnellste Kohl im Beet und ideal für die Herbstlücke.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [{ "von": 4, "bis": 5 }, { "von": 7.5, "bis": 9 }],
+        "pflanzen": [{ "von": 4, "bis": 5 }, { "von": 8, "bis": 9 }],
+        "ernte": [{ "von": 5.5, "bis": 6.5 }, { "von": 9, "bis": 11 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, gleichmäßig feucht", "wasser": 3, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1 cm", "keimdauer": "4–8 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "30 × 25 cm", "kulturdauer": "40–60 Tage", "ertrag": "0,3–0,5 kg je Pflanze", "lagerung": "1 Woche im Kühlschrank",
+      "ernteinfo": "Ganze Rosette am Boden abschneiden oder blattweise ernten.",
+      "nachbarn_gut": ["Kopfsalat", "Buschbohne", "Erbse"],
+      "nachbarn_schlecht": ["andere Kohlarten", "Zwiebel"],
+      "aufgaben": [
+        { "titel": "Erdflöhe abwehren", "von": 5, "bis": 8, "text": "Bei Trockenheit sieben die Erdflöhe die Blätter durch. Kulturschutznetz auflegen und den Boden feucht halten." }
+      ],
+      "tipps": [
+        "Die Aussaat im Sommer ist zuverlässiger – im Frühjahr schießt Pak Choi bei Kälte schnell.",
+        "Ideale Nachkultur nach früh geräumten Erbsen oder Kartoffeln."
+      ]
+    },
+    {
+      "id": "moehre", "name": "Möhre", "botanisch": "Daucus carota", "emoji": "🥕",
+      "kategorie": "Wurzelgemüse", "familie": "Doldenblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Braucht Geduld beim Keimen und einen steinfreien Boden – dann liefert sie bis in den Winter.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3, "bis": 7 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 6, "bis": 11 }]
+      },
+      "standort": "Sonnig", "boden": "Tiefgründig, locker, sandig, steinfrei, ohne frischen Mist", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "14–21 Tage", "keimtemperatur": "8–15 °C", "lichtkeimer": false,
+      "abstand": "25 × 4 cm", "kulturdauer": "90–140 Tage", "ertrag": "3–4 kg je m²", "lagerung": "Späte Sorten 4–6 Monate in feuchtem Sand im Keller",
+      "ernteinfo": "Nach Bedarf ernten. Winterernte: Beet mit Laub abdecken und bis Dezember durchernten.",
+      "nachbarn_gut": ["Zwiebel", "Lauch", "Knoblauch", "Radieschen", "Salbei"],
+      "nachbarn_schlecht": ["Dill", "Rote Bete", "Petersilie"],
+      "aufgaben": [
+        { "titel": "Vereinzeln", "von": 5, "bis": 7, "text": "Auf 4–5 cm Abstand ausdünnen. Am besten abends bei feuchtem Boden, damit der Geruch keine Möhrenfliege anlockt." },
+        { "titel": "Möhrenfliege abwehren", "von": 5, "bis": 9, "text": "Kulturschutznetz auflegen oder Zwiebeln als Nachbarn pflanzen – der Geruch verwirrt die Fliege." }
+      ],
+      "tipps": [
+        "Radieschen als Markiersaat dazwischen säen: sie keimen schnell und zeigen die Reihe an.",
+        "Boden bis zur Keimung gleichmäßig feucht halten – das ist der häufigste Grund fürs Scheitern.",
+        "Nie frischen Mist geben, sonst werden die Wurzeln beinig und verzweigt."
+      ]
+    },
+    {
+      "id": "rote-bete", "name": "Rote Bete", "botanisch": "Beta vulgaris subsp. vulgaris", "emoji": "🫒",
+      "kategorie": "Wurzelgemüse", "familie": "Fuchsschwanzgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Robust, lagerfähig, dankbar. Auch die Blätter sind wie Mangold verwendbar.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [{ "von": 4, "bis": 6.5 }],
+        "pflanzen": [{ "von": 4.5, "bis": 6 }],
+        "ernte": [{ "von": 7, "bis": 10.5 }]
+      },
+      "standort": "Sonnig", "boden": "Tiefgründig, locker, humos", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "2–3 cm", "keimdauer": "10–14 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "30 × 10 cm", "kulturdauer": "90–120 Tage", "ertrag": "3–4 kg je m²", "lagerung": "4–5 Monate in feuchtem Sand bei 2–4 °C, hervorragend zum Einlegen",
+      "ernteinfo": "Bei 6–10 cm Durchmesser ernten. Blätter abdrehen, nicht abschneiden – sonst blutet die Knolle aus.",
+      "nachbarn_gut": ["Zwiebel", "Kohlrabi", "Buschbohne", "Dill"],
+      "nachbarn_schlecht": ["Mangold", "Spinat", "Zuckermais", "Kartoffel"],
+      "aufgaben": [
+        { "titel": "Vereinzeln", "von": 5, "bis": 7, "text": "Aus jedem Saatkorn keimen mehrere Pflanzen – auf eine kräftige pro Stelle reduzieren." },
+        { "titel": "Vor Frost ernten", "von": 10, "bis": 10.5, "text": "Rote Bete ist nicht frosthart – vor den ersten Nachtfrösten einlagern." }
+      ],
+      "tipps": [
+        "Junge Blätter schmecken im Salat und sind zu schade für den Kompost.",
+        "Nicht zu groß werden lassen, sonst werden die Knollen holzig."
+      ]
+    },
+    {
+      "id": "radieschen", "name": "Radieschen", "botanisch": "Raphanus sativus var. sativus", "emoji": "🔴",
+      "kategorie": "Wurzelgemüse", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Vier Wochen von der Saat zur Ernte – die schnellste Erfolgserfahrung im Garten.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3, "bis": 9 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 4, "bis": 10.5 }]
+      },
+      "standort": "Sonnig bis halbschattig, im Hochsommer lieber halbschattig", "boden": "Locker, humos, gleichmäßig feucht", "wasser": 3, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1 cm", "keimdauer": "4–7 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "10 × 4 cm", "kulturdauer": "25–35 Tage", "ertrag": "2–3 kg je m²", "lagerung": "Nur wenige Tage – Radieschen sind reines Frischgemüse",
+      "ernteinfo": "Zügig ernten, sobald sie Größe haben. Zu lang stehende Radieschen werden pelzig und scharf.",
+      "nachbarn_gut": ["Möhre", "Kopfsalat", "Erbse", "Spinat"],
+      "nachbarn_schlecht": ["Gurke", "andere Kreuzblütler"],
+      "aufgaben": [
+        { "titel": "Alle 2 Wochen nachsäen", "von": 3.5, "bis": 8.5, "text": "Kleine Portionen im 14-Tage-Rhythmus säen, dann hat man durchgehend Nachschub statt einer Riesenernte." }
+      ],
+      "tipps": [
+        "Gleichmäßig feucht halten – Trockenheit macht sie scharf und pelzig.",
+        "Im Hochsommer schießen sie leicht: Juni/Juli lieber pausieren oder halbschattig säen.",
+        "Perfekt zur Zwischennutzung von Beetlücken."
+      ]
+    },
+    {
+      "id": "rettich", "name": "Rettich", "botanisch": "Raphanus sativus var. niger", "emoji": "⚪",
+      "kategorie": "Wurzelgemüse", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Sommerrettich für frisch, Winterrettich für den Keller – zwei Kulturen, eine Pflanze.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 4, "bis": 5 }, { "von": 6.5, "bis": 8 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 6, "bis": 7.5 }, { "von": 9, "bis": 11 }]
+      },
+      "standort": "Sonnig", "boden": "Tiefgründig, locker, humos", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "2 cm", "keimdauer": "5–8 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "30 × 15 cm", "kulturdauer": "60–100 Tage", "ertrag": "3–4 kg je m²", "lagerung": "Winterrettich 3–4 Monate in feuchtem Sand",
+      "ernteinfo": "Winterrettich vor dem Frost ernten, Laub abdrehen und einlagern.",
+      "nachbarn_gut": ["Kopfsalat", "Buschbohne", "Erbse", "Möhre"],
+      "nachbarn_schlecht": ["Gurke", "andere Kreuzblütler"],
+      "aufgaben": [
+        { "titel": "Winterrettich aussäen", "von": 7, "bis": 8, "text": "Die Aussaat im Juli/August ist das Zeitfenster für die Wintervorräte – früher gesät schießt er." }
+      ],
+      "tipps": [
+        "Gleichmäßige Wasserversorgung hält ihn mild und saftig.",
+        "Anbaupause zu anderen Kreuzblütlern (Kohl, Radieschen, Rucola) einhalten."
+      ]
+    },
+    {
+      "id": "pastinake", "name": "Pastinake", "botanisch": "Pastinaca sativa", "emoji": "🥕",
+      "kategorie": "Wurzelgemüse", "familie": "Doldenblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Vergessenes Wintergemüse mit langer Standzeit – wird nach Frost süß und nussig.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3, "bis": 5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 10, "bis": 12 }, { "von": 1, "bis": 3 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Tiefgründig, locker, steinfrei", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "2 cm", "keimdauer": "20–28 Tage", "keimtemperatur": "10–15 °C", "lichtkeimer": false,
+      "abstand": "40 × 12 cm", "kulturdauer": "180–220 Tage", "ertrag": "3–4 kg je m²", "lagerung": "Am besten im Beet lassen, sonst 3–4 Monate in feuchtem Sand",
+      "ernteinfo": "Erst nach dem ersten Frost ernten – dann entwickelt sich das volle, süße Aroma.",
+      "nachbarn_gut": ["Zwiebel", "Radieschen", "Kopfsalat"],
+      "nachbarn_schlecht": ["Möhre", "Sellerie", "andere Doldenblütler"],
+      "aufgaben": [
+        { "titel": "Geduld beim Keimen", "von": 3, "bis": 5, "text": "Pastinaken keimen sehr langsam. Beet gleichmäßig feucht halten und nicht vorschnell aufgeben." },
+        { "titel": "Winterernte", "von": 11, "bis": 2, "text": "Mit Laub abdecken, dann kann den ganzen Winter geerntet werden." }
+      ],
+      "tipps": [
+        "Nur frisches Saatgut verwenden – Pastinakensamen verlieren nach einem Jahr stark an Keimkraft.",
+        "Der Saft kann bei Sonne Hautreizungen auslösen: beim Ernten Handschuhe tragen."
+      ]
+    },
+    {
+      "id": "knollensellerie", "name": "Knollensellerie", "botanisch": "Apium graveolens var. rapaceum", "emoji": "🥔",
+      "kategorie": "Wurzelgemüse", "familie": "Doldenblütler", "schwierigkeit": 3, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Lange Kulturzeit, dafür monatelang lagerbar – die Basis jeder Suppe im Winter.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2, "bis": 3.5 }],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 5, "bis": 6 }],
+        "ernte": [{ "von": 9.5, "bis": 11 }]
+      },
+      "standort": "Sonnig, warm", "boden": "Tiefgründig, humos, feucht, nährstoffreich", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "14–21 Tage", "keimtemperatur": "18–22 °C", "lichtkeimer": true,
+      "abstand": "40 × 40 cm", "kulturdauer": "200–220 Tage", "ertrag": "0,5–1 kg je Knolle", "lagerung": "4–6 Monate in feuchtem Sand bei 1–4 °C",
+      "ernteinfo": "Vor dem ersten stärkeren Frost ernten. Die Knolle sitzt oberflächlich und lässt sich leicht herausheben.",
+      "nachbarn_gut": ["Buschbohne", "Kohlarten", "Lauch", "Tomate"],
+      "nachbarn_schlecht": ["Möhre", "Pastinake", "Kartoffel", "Kopfsalat"],
+      "aufgaben": [
+        { "titel": "Nicht anhäufeln", "von": 6, "bis": 9, "text": "Die Knolle muss oben herausschauen. Erde eher wegräumen als anhäufen." },
+        { "titel": "Seitenwurzeln entfernen", "von": 8, "bis": 9, "text": "Seitliche Wurzeln vorsichtig abschneiden – die Knolle wird dadurch runder und glatter." }
+      ],
+      "tipps": [
+        "Lichtkeimer: Samen nur andrücken, nicht mit Erde bedecken.",
+        "Braucht wirklich viel Wasser – am besten mit Mulch arbeiten."
+      ]
+    },
+    {
+      "id": "schwarzwurzel", "name": "Schwarzwurzel", "botanisch": "Scorzonera hispanica", "emoji": "🥖",
+      "kategorie": "Wurzelgemüse", "familie": "Korbblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Der Winterspargel: unscheinbar, mühsam zu schälen, geschmacklich ein Erlebnis.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3.5, "bis": 5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 10, "bis": 12 }, { "von": 1, "bis": 3.5 }]
+      },
+      "standort": "Sonnig", "boden": "Sehr tiefgründig, locker, steinfrei, sandig", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "2–3 cm", "keimdauer": "14–21 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "35 × 8 cm", "kulturdauer": "180–200 Tage", "ertrag": "2–3 kg je m²", "lagerung": "Im Beet überwintern lassen und nach Bedarf ernten",
+      "ernteinfo": "Sehr tief graben – die Wurzeln werden 30 cm lang und brechen leicht ab.",
+      "nachbarn_gut": ["Kopfsalat", "Zwiebel", "Radieschen"],
+      "nachbarn_schlecht": ["Möhre", "Pastinake"],
+      "aufgaben": [
+        { "titel": "Nur frisches Saatgut", "von": 3.5, "bis": 5, "text": "Schwarzwurzelsamen sind nur ein Jahr keimfähig – Restbestände vom Vorjahr keimen kaum." }
+      ],
+      "tipps": [
+        "Beim Schälen Handschuhe tragen, der Milchsaft färbt stark.",
+        "Geschälte Wurzeln in Essigwasser legen, damit sie nicht braun werden."
+      ]
+    },
+    {
+      "id": "steckruebe", "name": "Steckrübe", "botanisch": "Brassica napus var. napobrassica", "emoji": "🟤",
+      "kategorie": "Wurzelgemüse", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Anspruchslose Winterkalorie mit großem Ertrag – zu Unrecht als Notgemüse verschrien.",
+      "zeiten": {
+        "vorziehen": [{ "von": 5, "bis": 5.5 }],
+        "direktsaat": [{ "von": 5, "bis": 6.5 }],
+        "pflanzen": [{ "von": 6, "bis": 7 }],
+        "ernte": [{ "von": 9.5, "bis": 11.5 }]
+      },
+      "standort": "Sonnig", "boden": "Humos, feucht, kalkhaltig", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "2 cm", "keimdauer": "6–10 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "40 × 25 cm", "kulturdauer": "120–150 Tage", "ertrag": "4–6 kg je m²", "lagerung": "4–5 Monate im kühlen Keller oder in der Erdmiete",
+      "ernteinfo": "Leichten Frost verträgt sie gut. Vor Dauerfrost ernten und Laub abdrehen.",
+      "nachbarn_gut": ["Erbse", "Spinat", "Kopfsalat"],
+      "nachbarn_schlecht": ["Kohlarten", "Radieschen", "Rettich"],
+      "aufgaben": [
+        { "titel": "Kohlhernie beachten", "von": 6, "bis": 8, "text": "Steckrüben zählen zu den Kreuzblütlern – in die Kohl-Fruchtfolge einrechnen." }
+      ],
+      "tipps": [
+        "Sehr hoher Ertrag je Quadratmeter – lohnt sich für die Winterküche.",
+        "Junge Blätter lassen sich wie Grünkohl zubereiten."
+      ]
+    },
+    {
+      "id": "zwiebel", "name": "Zwiebel", "botanisch": "Allium cepa", "emoji": "🧅",
+      "kategorie": "Zwiebelgewächse", "familie": "Amaryllisgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Aus Steckzwiebeln kinderleicht, aus Samen etwas länger – in jedem Fall Grundnahrungsmittel.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2, "bis": 3 }],
+        "direktsaat": [{ "von": 3, "bis": 4 }],
+        "pflanzen": [{ "von": 3.5, "bis": 4.5 }],
+        "ernte": [{ "von": 7, "bis": 9 }]
+      },
+      "standort": "Sonnig, luftig", "boden": "Locker, durchlässig, ohne frischen Mist", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1–2 cm, Steckzwiebeln so tief, dass die Spitze herausschaut", "keimdauer": "10–20 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "25 × 10 cm", "kulturdauer": "120–150 Tage", "ertrag": "3–4 kg je m²", "lagerung": "6–8 Monate luftig und trocken bei 5–10 °C, am besten in Zöpfen oder Netzen",
+      "ernteinfo": "Ernten, wenn das Laub zu zwei Dritteln umgeknickt und vergilbt ist. Danach 2 Wochen trocknen lassen.",
+      "nachbarn_gut": ["Möhre", "Rote Bete", "Erdbeere", "Kopfsalat", "Tomate"],
+      "nachbarn_schlecht": ["Bohne", "Erbse", "Kohlarten"],
+      "aufgaben": [
+        { "titel": "Unkraut freihalten", "von": 4.5, "bis": 7, "text": "Zwiebeln haben wenig Laub und werden schnell überwachsen. Regelmäßig flach hacken." },
+        { "titel": "Trocknen lassen", "von": 7.5, "bis": 9, "text": "Nach der Ernte luftig und regengeschützt ausbreiten, bis die Schalen rascheln – erst dann einlagern." }
+      ],
+      "tipps": [
+        "Ab Juli nicht mehr gießen, sonst reifen die Zwiebeln schlecht aus und lagern schlechter.",
+        "Zwiebeln neben Möhren pflanzen: gegenseitiger Schutz vor Zwiebel- und Möhrenfliege.",
+        "Winterzwiebeln im September stecken und im Juni ernten."
+      ]
+    },
+    {
+      "id": "knoblauch", "name": "Knoblauch", "botanisch": "Allium sativum", "emoji": "🧄",
+      "kategorie": "Zwiebelgewächse", "familie": "Amaryllisgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Im Herbst stecken, im Sommer ernten. Fast keine Arbeit dazwischen.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 9.5, "bis": 11 }, { "von": 2.5, "bis": 3.5 }],
+        "ernte": [{ "von": 6.5, "bis": 8 }]
+      },
+      "standort": "Sonnig, luftig", "boden": "Locker, durchlässig, nicht staunass", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "5 cm tief, Spitze nach oben", "keimdauer": "14–28 Tage", "keimtemperatur": "5–15 °C", "lichtkeimer": false,
+      "abstand": "25 × 12 cm", "kulturdauer": "240–280 Tage (Herbstpflanzung)", "ertrag": "1,5–2 kg je m²", "lagerung": "6–10 Monate trocken und luftig",
+      "ernteinfo": "Ernten, wenn das Laub zur Hälfte vergilbt ist. Zu spät geerntet zerfallen die Knollen.",
+      "nachbarn_gut": ["Erdbeere", "Tomate", "Möhre", "Himbeere"],
+      "nachbarn_schlecht": ["Bohne", "Erbse", "Kohlarten"],
+      "aufgaben": [
+        { "titel": "Blütenstiele entfernen", "von": 5.5, "bis": 6.5, "text": "Bei Sorten mit Blütenstiel (Knoblauchsprossen) diesen abschneiden – die Kraft geht dann in die Knolle. Die Sprossen sind essbar." },
+        { "titel": "Herbstpflanzung", "von": 10, "bis": 11, "text": "Die wichtigste Aufgabe im Oktober: Zehen stecken. Herbstknoblauch bringt deutlich größere Knollen als Frühjahrspflanzung." }
+      ],
+      "tipps": [
+        "Keinen Supermarkt-Knoblauch stecken – meist behandelt und für unser Klima ungeeignet.",
+        "Die größten Zehen der besten Knollen für die nächste Pflanzung zurücklegen.",
+        "Herbstpflanzung schlägt Frühjahrspflanzung deutlich im Ertrag."
+      ]
+    },
+    {
+      "id": "porree", "name": "Porree (Lauch)", "botanisch": "Allium porrum", "emoji": "🥬",
+      "kategorie": "Zwiebelgewächse", "familie": "Amaryllisgewächse", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Winterhart und über Monate erntbar – einer der besten Lückenfüller im Winterbeet.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2.5, "bis": 4 }],
+        "direktsaat": [{ "von": 3.5, "bis": 5 }],
+        "pflanzen": [{ "von": 5, "bis": 7 }],
+        "ernte": [{ "von": 8, "bis": 12 }, { "von": 1, "bis": 4 }]
+      },
+      "standort": "Sonnig", "boden": "Tiefgründig, humos, nährstoffreich", "wasser": 2, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "14–21 Tage", "keimtemperatur": "18–20 °C", "lichtkeimer": false,
+      "abstand": "35 × 15 cm", "kulturdauer": "160–200 Tage", "ertrag": "3–4 kg je m²", "lagerung": "Im Beet stehen lassen – Winterporree ist bis −15 °C hart",
+      "ernteinfo": "Nach Bedarf mit der Grabegabel herausheben. Winterporree wird bis ins Frühjahr geerntet.",
+      "nachbarn_gut": ["Möhre", "Erdbeere", "Tomate", "Knollensellerie"],
+      "nachbarn_schlecht": ["Bohne", "Erbse", "Rote Bete"],
+      "aufgaben": [
+        { "titel": "Wurzeln und Blätter einkürzen", "von": 5, "bis": 7, "text": "Beim Pflanzen Wurzeln und Blattspitzen um ein Drittel kürzen – die Jungpflanzen wachsen dann besser an." },
+        { "titel": "Anhäufeln", "von": 7, "bis": 10, "text": "Zwei- bis dreimal Erde anhäufeln – nur so werden die Schäfte lang und weiß." }
+      ],
+      "tipps": [
+        "In tiefe Pflanzlöcher setzen (10 cm) und nur angießen, nicht auffüllen – die Erde rutscht von selbst nach.",
+        "Sommer- und Winterporree unterscheiden: nur Wintersorten sind wirklich frosthart."
+      ]
+    },
+    {
+      "id": "fruehlingszwiebel", "name": "Frühlingszwiebel", "botanisch": "Allium fistulosum", "emoji": "🌱",
+      "kategorie": "Zwiebelgewächse", "familie": "Amaryllisgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Schnell, platzsparend und beinahe ganzjährig verfügbar. Auch im Balkonkasten.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3, "bis": 8 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 5, "bis": 11 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Locker, humos", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1 cm", "keimdauer": "10–14 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "20 × 3 cm", "kulturdauer": "60–90 Tage", "ertrag": "2 kg je m²", "lagerung": "Frisch verwenden, im Kühlschrank etwa eine Woche",
+      "ernteinfo": "Ganze Pflanze ziehen oder nur das Grün abschneiden – es wächst nach.",
+      "nachbarn_gut": ["Möhre", "Kopfsalat", "Erdbeere", "Tomate"],
+      "nachbarn_schlecht": ["Bohne", "Erbse"],
+      "aufgaben": [
+        { "titel": "Nachsäen", "von": 4, "bis": 8, "text": "Alle 3–4 Wochen eine kleine Portion nachsäen, dann ist immer Nachschub da." }
+      ],
+      "tipps": [
+        "Winterheckenzwiebel ist mehrjährig und treibt jedes Frühjahr von selbst wieder aus.",
+        "Perfekt für kleine Flächen und Hochbeete."
+      ]
+    },
+    {
+      "id": "schalotte", "name": "Schalotte", "botanisch": "Allium cepa var. aggregatum", "emoji": "🧅",
+      "kategorie": "Zwiebelgewächse", "familie": "Amaryllisgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Eine gesteckte Zwiebel wird zu einem ganzen Nest – feiner im Geschmack als die Küchenzwiebel.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 3, "bis": 4 }, { "von": 10, "bis": 11 }],
+        "ernte": [{ "von": 7, "bis": 8.5 }]
+      },
+      "standort": "Sonnig", "boden": "Locker, durchlässig, kein frischer Mist", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "Spitze schaut heraus", "keimdauer": "14–21 Tage", "keimtemperatur": "8–15 °C", "lichtkeimer": false,
+      "abstand": "25 × 15 cm", "kulturdauer": "120–150 Tage", "ertrag": "2–3 kg je m²", "lagerung": "8–10 Monate trocken und luftig – noch besser lagerfähig als Zwiebeln",
+      "ernteinfo": "Ernten, wenn das Laub umfällt. Nester teilen und gut durchtrocknen lassen.",
+      "nachbarn_gut": ["Möhre", "Erdbeere", "Kopfsalat"],
+      "nachbarn_schlecht": ["Bohne", "Erbse", "Kohlarten"],
+      "aufgaben": [
+        { "titel": "Steckgut zurücklegen", "von": 8, "bis": 8.5, "text": "Die schönsten Schalotten für die Herbst- oder Frühjahrspflanzung aufbewahren – so wird man saatgutunabhängig." }
+      ],
+      "tipps": [
+        "Nicht zu tief stecken, sonst faulen sie.",
+        "Aus einer Steckschalotte werden 5–8 neue – ein sehr guter Vermehrungsfaktor."
+      ]
+    },
+    {
+      "id": "buschbohne", "name": "Buschbohne", "botanisch": "Phaseolus vulgaris var. nanus", "emoji": "🫘",
+      "kategorie": "Hülsenfrüchte", "familie": "Hülsenfrüchtler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Braucht kein Gerüst, sammelt Stickstoff im Boden und ist ideal für die Nachsaat im Juni.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 5, "bis": 7 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 7, "bis": 10 }]
+      },
+      "standort": "Sonnig, warm, windgeschützt", "boden": "Locker, humos, warm", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "3–4 cm", "keimdauer": "8–12 Tage", "keimtemperatur": "min. 10 °C, besser 15–18 °C", "lichtkeimer": false,
+      "abstand": "40 × 8 cm (oder Horste zu 5–6 Korn)", "kulturdauer": "55–70 Tage", "ertrag": "2–3 kg je m²", "lagerung": "Frisch etwa 1 Woche, sehr gut einzufrieren oder als Trockenbohne zu lagern",
+      "ernteinfo": "Alle 2–3 Tage durchpflücken, solange die Hülsen knackig brechen. Regelmäßige Ernte verlängert den Ertrag.",
+      "nachbarn_gut": ["Bohnenkraut", "Kohlarten", "Kartoffel", "Gurke", "Kopfsalat"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "Lauch", "Erbse", "Fenchel"],
+      "aufgaben": [
+        { "titel": "Anhäufeln", "von": 6, "bis": 7, "text": "Erde an die Pflanzenbasis häufeln – gibt Standfestigkeit und neue Wurzeln." },
+        { "titel": "Nachsaat", "von": 6, "bis": 7, "text": "Letzte Aussaat bis Anfang Juli möglich – ideal für Beete, die nach Erbsen oder Frühkartoffeln frei werden." }
+      ],
+      "tipps": [
+        "Bohnen niemals roh essen – Phasin ist giftig und wird erst durch Kochen zerstört.",
+        "Bohnenkraut zwischen die Reihen säen: hält die Schwarze Bohnenlaus fern.",
+        "Nach der Ernte nur das Kraut abschneiden, die Wurzeln mit den Knöllchenbakterien im Boden lassen."
+      ]
+    },
+    {
+      "id": "stangenbohne", "name": "Stangenbohne", "botanisch": "Phaseolus vulgaris var. vulgaris", "emoji": "🫛",
+      "kategorie": "Hülsenfrüchte", "familie": "Hülsenfrüchtler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Höchster Ertrag pro Quadratmeter im ganzen Garten – man muss nur nach oben bauen.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 5.5, "bis": 6.5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 7.5, "bis": 10 }]
+      },
+      "standort": "Sonnig, windgeschützt", "boden": "Humos, tiefgründig, warm", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "3–4 cm", "keimdauer": "8–12 Tage", "keimtemperatur": "min. 12 °C", "lichtkeimer": false,
+      "abstand": "Horste zu 6–8 Korn, Stangen im Abstand von 60 cm", "kulturdauer": "65–80 Tage", "ertrag": "4–6 kg je m²", "lagerung": "Frisch, eingefroren oder getrocknet als Kernbohne",
+      "ernteinfo": "Regelmäßig durchpflücken. Ausreifende Hülsen stoppen den Neuansatz sofort.",
+      "nachbarn_gut": ["Bohnenkraut", "Zuckermais", "Gurke", "Kohlarten"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "Lauch", "Erbse"],
+      "aufgaben": [
+        { "titel": "Rankhilfe stellen", "von": 5, "bis": 6, "text": "Stangen oder Bohnenzelt vor der Aussaat aufstellen – mindestens 2,5 m hoch." },
+        { "titel": "Triebe anleiten", "von": 6.5, "bis": 7, "text": "Junge Triebe einmal von Hand gegen den Uhrzeigersinn um die Stange legen, danach klettern sie allein." }
+      ],
+      "tipps": [
+        "Feuerbohnen sind robuster bei kühlem Wetter und blühen dazu noch schön.",
+        "Die reifen Kerne als Trockenbohnen ernten – der beste Eiweißvorrat für den Winter.",
+        "4-Jahres-Anbaupause einhalten, Bohnen sind selbstunverträglich."
+      ]
+    },
+    {
+      "id": "erbse", "name": "Erbse", "botanisch": "Pisum sativum", "emoji": "🫛",
+      "kategorie": "Hülsenfrüchte", "familie": "Hülsenfrüchtler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Verträgt Kälte, darf früh raus und macht das Beet für die Nachkultur fit.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3, "bis": 5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 6, "bis": 8 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Locker, kalkhaltig, nicht zu nass", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "3–5 cm", "keimdauer": "8–14 Tage", "keimtemperatur": "5–12 °C", "lichtkeimer": false,
+      "abstand": "40 × 5 cm in Doppelreihen", "kulturdauer": "70–100 Tage", "ertrag": "1–2 kg je m²", "lagerung": "Frisch nur wenige Tage, sehr gut einzufrieren oder zu trocknen",
+      "ernteinfo": "Markerbsen ernten, wenn die Hülsen prall gefüllt, aber noch grün sind. Von unten nach oben durchernten.",
+      "nachbarn_gut": ["Möhre", "Radieschen", "Kohlrabi", "Gurke", "Kopfsalat"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "Lauch", "Bohne", "Kartoffel"],
+      "aufgaben": [
+        { "titel": "Rankhilfe geben", "von": 4, "bis": 5.5, "text": "Reisig oder Netz aufstellen, sobald die Pflanzen 10 cm hoch sind." },
+        { "titel": "Beet nachbelegen", "von": 7, "bis": 8, "text": "Nach der Erbsenernte ist das Beet frei und mit Stickstoff versorgt – ideal für Buschbohnen, Salat oder Herbstkohl." }
+      ],
+      "tipps": [
+        "Frühe Aussaat ab März nutzt die Bodenfeuchte und entgeht dem Mehltau im Sommer.",
+        "Mäuse und Vögel lieben die gesäten Erbsen – Beet bis zur Keimung abdecken.",
+        "Wurzeln nach der Ernte im Boden lassen: sie düngen die Nachkultur."
+      ]
+    },
+    {
+      "id": "zuckererbse", "name": "Zuckererbse", "botanisch": "Pisum sativum var. saccharatum", "emoji": "🫛",
+      "kategorie": "Hülsenfrüchte", "familie": "Hülsenfrüchtler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Wird mit Hülse gegessen, spart das Pulen und kommt selten in die Küche – weil sie im Beet aufgegessen wird.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3.5, "bis": 5.5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 6, "bis": 8 }]
+      },
+      "standort": "Sonnig", "boden": "Locker, humos, kalkhaltig", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "3–5 cm", "keimdauer": "8–14 Tage", "keimtemperatur": "8–15 °C", "lichtkeimer": false,
+      "abstand": "40 × 5 cm", "kulturdauer": "60–90 Tage", "ertrag": "1–1,5 kg je m²", "lagerung": "Frisch verwenden oder einfrieren",
+      "ernteinfo": "Ernten, solange die Hülsen flach und die Kerne kaum ausgebildet sind – dann sind sie am zartesten.",
+      "nachbarn_gut": ["Möhre", "Radieschen", "Kohlrabi", "Salat"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "Bohne"],
+      "aufgaben": [
+        { "titel": "Rankhilfe geben", "von": 4, "bis": 6, "text": "Zuckererbsen werden bis 1,8 m hoch und brauchen ein stabiles Netz." },
+        { "titel": "Täglich ernten", "von": 6, "bis": 7.5, "text": "In der Haupterntezeit täglich durchgehen – die Hülsen werden schnell faserig." }
+      ],
+      "tipps": [
+        "Die Triebspitzen sind essbar und schmecken im Salat.",
+        "Ideal für Familien mit Kindern: sie werden direkt am Strauch genascht."
+      ]
+    },
+    {
+      "id": "dicke-bohne", "name": "Dicke Bohne (Ackerbohne)", "botanisch": "Vicia faba", "emoji": "🫘",
+      "kategorie": "Hülsenfrüchte", "familie": "Hülsenfrüchtler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Die früheste Bohne im Jahr – kann schon im November oder Februar gesät werden.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 2, "bis": 4 }, { "von": 11, "bis": 11.5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 6, "bis": 7.5 }]
+      },
+      "standort": "Sonnig, luftig", "boden": "Schwer, lehmig, feucht – verträgt auch kalte Böden", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "5–6 cm", "keimdauer": "10–20 Tage", "keimtemperatur": "4–10 °C", "lichtkeimer": false,
+      "abstand": "40 × 15 cm", "kulturdauer": "100–130 Tage", "ertrag": "1,5–2 kg je m²", "lagerung": "Frisch, eingefroren oder als getrocknete Kerne",
+      "ernteinfo": "Jung ernten, wenn die Kerne noch zart sind. Später werden sie mehlig und brauchen die Häutchen abgezogen.",
+      "nachbarn_gut": ["Kartoffel", "Kohlarten", "Bohnenkraut", "Spinat"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "Erbse"],
+      "aufgaben": [
+        { "titel": "Entspitzen gegen Blattläuse", "von": 5, "bis": 6, "text": "Sobald die ersten Hülsen ansetzen, die Triebspitzen ausbrechen – dort sitzt die Schwarze Bohnenlaus." }
+      ],
+      "tipps": [
+        "Novembersaat bringt kräftigere Pflanzen und eine deutlich frühere Ernte.",
+        "Als Gründüngung wertvoll: sammelt viel Stickstoff und lockert schwere Böden.",
+        "Die Triebspitzen sind wie Spinat zubereitbar."
+      ]
+    },
+    {
+      "id": "kopfsalat", "name": "Kopfsalat", "botanisch": "Lactuca sativa var. capitata", "emoji": "🥬",
+      "kategorie": "Blattgemüse & Salate", "familie": "Korbblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Der Klassiker. In Sätzen gesät liefert er von Mai bis Oktober durchgehend Köpfe.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2.5, "bis": 7 }],
+        "direktsaat": [{ "von": 3.5, "bis": 8 }],
+        "pflanzen": [{ "von": 3.5, "bis": 8.5 }],
+        "ernte": [{ "von": 5, "bis": 11 }]
+      },
+      "standort": "Sonnig bis halbschattig, im Hochsommer halbschattig", "boden": "Humos, locker, gleichmäßig feucht", "wasser": 3, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "0,5 cm, nur andrücken (Lichtkeimer)", "keimdauer": "7–12 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": true,
+      "abstand": "30 × 30 cm", "kulturdauer": "50–80 Tage", "ertrag": "8–10 Köpfe je m²", "lagerung": "Wenige Tage im Kühlschrank – Salat ist Frischgemüse",
+      "ernteinfo": "Morgens ernten, dann ist der Kopf am knackigsten. Knapp über dem Boden abschneiden.",
+      "nachbarn_gut": ["Möhre", "Radieschen", "Erdbeere", "Kohlrabi", "Zwiebel"],
+      "nachbarn_schlecht": ["Petersilie", "Knollensellerie"],
+      "aufgaben": [
+        { "titel": "Sätze säen", "von": 3, "bis": 8, "text": "Alle 2–3 Wochen eine kleine Portion säen – so hat man durchgehend Salat statt 20 Köpfe auf einmal." },
+        { "titel": "Schnecken kontrollieren", "von": 4, "bis": 9, "text": "Jungpflanzen abends absammeln oder mit Schneckenkragen schützen." }
+      ],
+      "tipps": [
+        "Lichtkeimer: Samen nur andrücken, nicht mit Erde bedecken.",
+        "Nicht zu tief pflanzen – der Wurzelhals muss über der Erde bleiben, sonst fault der Kopf.",
+        "Über 20 °C keimt Salat schlecht: im Sommer kühl und schattig vorziehen."
+      ]
+    },
+    {
+      "id": "pfluecksalat", "name": "Pflücksalat", "botanisch": "Lactuca sativa var. crispa", "emoji": "🥗",
+      "kategorie": "Blattgemüse & Salate", "familie": "Korbblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Wächst nach dem Schnitt nach – die effizienteste Salatform für kleine Flächen.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2.5, "bis": 4 }],
+        "direktsaat": [{ "von": 3.5, "bis": 8.5 }],
+        "pflanzen": [{ "von": 4, "bis": 8.5 }],
+        "ernte": [{ "von": 5, "bis": 11 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, locker, feucht", "wasser": 3, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "7–12 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": true,
+      "abstand": "25 × 20 cm, als Schnittsalat dicht in Reihen", "kulturdauer": "40–60 Tage", "ertrag": "2–3 kg je m²", "lagerung": "Frisch verwenden",
+      "ernteinfo": "Äußere Blätter pflücken oder das ganze Büschel 3 cm über dem Boden abschneiden – es treibt 2–3 Mal wieder aus.",
+      "nachbarn_gut": ["Radieschen", "Möhre", "Kohlrabi", "Erdbeere"],
+      "nachbarn_schlecht": ["Petersilie", "Sellerie"],
+      "aufgaben": [
+        { "titel": "Nach dem Schnitt gießen", "von": 5, "bis": 9, "text": "Nach jedem Schnitt gut wässern und etwas Kompost geben, dann kommt der zweite Aufwuchs zügig." }
+      ],
+      "tipps": [
+        "Ideal fürs Hochbeet oder den Balkonkasten.",
+        "Mehrere Sorten mischen (Eichblatt, Lollo, Batavia) – sieht gut aus und verteilt das Risiko."
+      ]
+    },
+    {
+      "id": "feldsalat", "name": "Feldsalat", "botanisch": "Valerianella locusta", "emoji": "🌿",
+      "kategorie": "Blattgemüse & Salate", "familie": "Baldriangewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Der Wintersalat schlechthin – gesät im August, geerntet von November bis März.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 8, "bis": 10 }, { "von": 3, "bis": 4.5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 10, "bis": 12 }, { "von": 1, "bis": 5 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Nicht zu locker, eher fest, humos", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1 cm", "keimdauer": "10–14 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "15 × 5 cm oder breitwürfig", "kulturdauer": "60–100 Tage", "ertrag": "1–2 kg je m²", "lagerung": "Im Beet lassen und nach Bedarf ernten",
+      "ernteinfo": "Ganze Rosetten knapp über der Wurzel abschneiden. Bei Frost erst antauen lassen, sonst brechen die Blätter.",
+      "nachbarn_gut": ["Erdbeere", "Radieschen", "Kohl (als Nachkultur)"],
+      "nachbarn_schlecht": [],
+      "aufgaben": [
+        { "titel": "Aussaat für den Winter", "von": 8, "bis": 9.5, "text": "Die wichtigste Feldsalat-Aussaat: August bis Mitte September. Später gesät bleiben die Rosetten klein." },
+        { "titel": "Vlies auflegen", "von": 11, "bis": 12, "text": "Ein Vlies über dem Beet macht die Ernte im Winter bequemer und schützt vor Kahlfrost." }
+      ],
+      "tipps": [
+        "Boden vor der Saat gut andrücken – Feldsalat mag festen Boden.",
+        "Perfekte Nachkultur auf abgeernteten Kartoffel- oder Bohnenbeeten.",
+        "Winterhart bis −15 °C, praktisch die einzige frische Vitaminquelle im Januar."
+      ]
+    },
+    {
+      "id": "rucola", "name": "Rucola", "botanisch": "Eruca sativa / Diplotaxis tenuifolia", "emoji": "🌿",
+      "kategorie": "Blattgemüse & Salate", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "In vier Wochen erntereif und nach dem Schnitt sofort wieder da. Kaum zu bremsen.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3.5, "bis": 9 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 4.5, "bis": 11 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, locker", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1 cm", "keimdauer": "5–10 Tage", "keimtemperatur": "12–20 °C", "lichtkeimer": false,
+      "abstand": "20 × 5 cm", "kulturdauer": "30–45 Tage", "ertrag": "1–2 kg je m²", "lagerung": "Wenige Tage im Kühlschrank",
+      "ernteinfo": "Blätter jung ernten, dann sind sie mild. Ältere Blätter werden zunehmend scharf.",
+      "nachbarn_gut": ["Kopfsalat", "Möhre", "Erbse"],
+      "nachbarn_schlecht": ["Kohlarten", "Radieschen"],
+      "aufgaben": [
+        { "titel": "Erdflöhe im Blick behalten", "von": 5, "bis": 8, "text": "Bei Trockenheit sieben Erdflöhe die Blätter durch. Boden feucht halten oder ein feines Netz auflegen." },
+        { "titel": "Blüten ausbrechen", "von": 6, "bis": 8, "text": "Blühende Triebe entfernen, dann bleibt die Pflanze länger im Blatt. Die Blüten sind essbar." }
+      ],
+      "tipps": [
+        "Wilde Rauke (Diplotaxis) ist mehrjährig und winterhart – einmal säen, jahrelang ernten.",
+        "Zählt zu den Kreuzblütlern: in die Kohl-Fruchtfolge einrechnen."
+      ]
+    },
+    {
+      "id": "spinat", "name": "Spinat", "botanisch": "Spinacia oleracea", "emoji": "🥬",
+      "kategorie": "Blattgemüse & Salate", "familie": "Fuchsschwanzgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Frühjahr und Herbst sind seine Zeit – im Sommer schießt er sofort.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3, "bis": 4.5 }, { "von": 8, "bis": 9.5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 4.5, "bis": 6 }, { "von": 10, "bis": 12 }, { "von": 3, "bis": 4 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, nährstoffreich, feucht", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "2–3 cm", "keimdauer": "7–14 Tage", "keimtemperatur": "8–15 °C", "lichtkeimer": false,
+      "abstand": "20 × 5 cm", "kulturdauer": "40–60 Tage", "ertrag": "2–3 kg je m²", "lagerung": "Frisch wenige Tage, sehr gut zum Einfrieren (blanchiert)",
+      "ernteinfo": "Blätter einzeln pflücken oder ganze Pflanze abschneiden. Vor der Blüte ernten.",
+      "nachbarn_gut": ["Erdbeere", "Kohlarten", "Radieschen", "Bohne"],
+      "nachbarn_schlecht": ["Rote Bete", "Mangold"],
+      "aufgaben": [
+        { "titel": "Winterspinat säen", "von": 8, "bis": 9.5, "text": "Aussaat im September für die Ernte ab März – überwintert als kleine Rosette unter Vlies." }
+      ],
+      "tipps": [
+        "Bei über 15 Stunden Tageslicht schießt Spinat – deshalb im Juni/Juli nicht säen.",
+        "Guter Vorfruchtwert: hinterlässt lockeren, saponinreichen Boden.",
+        "Neuseeländer Spinat ist die hitzeverträgliche Sommeralternative."
+      ]
+    },
+    {
+      "id": "mangold", "name": "Mangold", "botanisch": "Beta vulgaris subsp. cicla", "emoji": "🌿",
+      "kategorie": "Blattgemüse & Salate", "familie": "Fuchsschwanzgewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Einmal gesät und den ganzen Sommer geerntet – der ausdauerndste Blattlieferant im Beet.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [{ "von": 4, "bis": 7 }],
+        "pflanzen": [{ "von": 4.5, "bis": 6 }],
+        "ernte": [{ "von": 6, "bis": 11 }, { "von": 3, "bis": 5 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, tiefgründig, nährstoffreich", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "2–3 cm", "keimdauer": "10–14 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "40 × 30 cm (Stielmangold), 25 × 15 cm (Schnittmangold)", "kulturdauer": "60–90 Tage", "ertrag": "3–5 kg je m²", "lagerung": "Frisch wenige Tage, blanchiert einfrierbar",
+      "ernteinfo": "Immer die äußeren Blätter ernten, das Herz stehen lassen – dann wächst er monatelang nach.",
+      "nachbarn_gut": ["Möhre", "Radieschen", "Kohlrabi", "Buschbohne"],
+      "nachbarn_schlecht": ["Rote Bete", "Spinat"],
+      "aufgaben": [
+        { "titel": "Überwintern", "von": 11, "bis": 12, "text": "Mit Laub abdecken – Mangold treibt im Frühjahr noch einmal aus, bevor er blüht." }
+      ],
+      "tipps": [
+        "Stiele und Blätter getrennt zubereiten, die Stiele brauchen länger.",
+        "Bunter Mangold ist gleichzeitig Zierpflanze und Gemüse.",
+        "Ein Dauerlieferant, wenn Salat und Spinat längst geschossen sind."
+      ]
+    },
+    {
+      "id": "endivie", "name": "Endivie", "botanisch": "Cichorium endivia", "emoji": "🥬",
+      "kategorie": "Blattgemüse & Salate", "familie": "Korbblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Der Herbstsalat: wird gesät, wenn andere Salate aufgeben, und hält bis in den November.",
+      "zeiten": {
+        "vorziehen": [{ "von": 6, "bis": 7.5 }],
+        "direktsaat": [{ "von": 6, "bis": 7.5 }],
+        "pflanzen": [{ "von": 7, "bis": 8.5 }],
+        "ernte": [{ "von": 9, "bis": 11.5 }]
+      },
+      "standort": "Sonnig", "boden": "Humos, gleichmäßig feucht", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "7–12 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": true,
+      "abstand": "35 × 30 cm", "kulturdauer": "70–90 Tage", "ertrag": "6–8 Köpfe je m²", "lagerung": "2–3 Wochen kühl, ganze Pflanzen mit Wurzel einschlagen",
+      "ernteinfo": "Vor stärkerem Frost ernten. Leichte Fröste verträgt die Endivie und wird dadurch milder.",
+      "nachbarn_gut": ["Fenchel", "Kohlrabi", "Buschbohne"],
+      "nachbarn_schlecht": ["Kopfsalat", "Petersilie"],
+      "aufgaben": [
+        { "titel": "Bleichen (optional)", "von": 9.5, "bis": 10.5, "text": "Zwei Wochen vor der Ernte die Blätter locker zusammenbinden – das Herz wird hell und milder." }
+      ],
+      "tipps": [
+        "Nicht vor Juni säen, sonst schießt sie.",
+        "Die Bitterstoffe sind gesund – kurz in lauwarmem Wasser wässern macht sie milder."
+      ]
+    },
+    {
+      "id": "radicchio", "name": "Radicchio", "botanisch": "Cichorium intybus var. foliosum", "emoji": "🥬",
+      "kategorie": "Blattgemüse & Salate", "familie": "Korbblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Färbt sich erst bei Kälte rot – ein Salat, der den Herbst braucht.",
+      "zeiten": {
+        "vorziehen": [{ "von": 6, "bis": 7 }],
+        "direktsaat": [{ "von": 6, "bis": 7.5 }],
+        "pflanzen": [{ "von": 7, "bis": 8 }],
+        "ernte": [{ "von": 9.5, "bis": 12 }]
+      },
+      "standort": "Sonnig", "boden": "Humos, durchlässig, nicht zu stickstoffreich", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "7–12 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": true,
+      "abstand": "35 × 30 cm", "kulturdauer": "80–100 Tage", "ertrag": "6–8 Köpfe je m²", "lagerung": "3–4 Wochen kühl",
+      "ernteinfo": "Ernten, wenn die Köpfe fest und durchgefärbt sind. Verträgt Frost bis −5 °C.",
+      "nachbarn_gut": ["Fenchel", "Kohlrabi", "Buschbohne"],
+      "nachbarn_schlecht": ["Kopfsalat"],
+      "aufgaben": [
+        { "titel": "Kaum düngen", "von": 7, "bis": 9, "text": "Zu viel Stickstoff verhindert die Rotfärbung und die feste Kopfbildung." }
+      ],
+      "tipps": [
+        "Die Rotfärbung setzt erst bei Nachttemperaturen unter 10 °C ein – Geduld haben.",
+        "Chicorée ist die verwandte Treibkultur für den Winterkeller."
+      ]
+    },
+    {
+      "id": "asiasalat", "name": "Asia-Salat", "botanisch": "Brassica rapa / juncea", "emoji": "🌿",
+      "kategorie": "Blattgemüse & Salate", "familie": "Kreuzblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Mizuna, Senfkohl, Tatsoi: schnell, würzig und noch im November erntbar.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 3.5, "bis": 5 }, { "von": 7.5, "bis": 9.5 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 5, "bis": 6.5 }, { "von": 9, "bis": 12 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, feucht", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1 cm", "keimdauer": "4–8 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "25 × 10 cm", "kulturdauer": "30–50 Tage", "ertrag": "1,5–2,5 kg je m²", "lagerung": "Frisch verwenden",
+      "ernteinfo": "Als Baby-Leaf nach 4 Wochen schneiden – treibt mehrfach wieder aus.",
+      "nachbarn_gut": ["Kopfsalat", "Möhre", "Erbse"],
+      "nachbarn_schlecht": ["Kohlarten", "Radieschen"],
+      "aufgaben": [
+        { "titel": "Herbstaussaat nutzen", "von": 8, "bis": 9.5, "text": "Die Aussaat im Spätsommer ist die beste: kaum Erdflöhe, kein Schossen, Ernte bis in den Winter." }
+      ],
+      "tipps": [
+        "Im kalten Frühbeet oder Folientunnel wächst Asia-Salat den ganzen Winter durch.",
+        "Junge Blätter mild, ältere deutlich schärfer – reifen lassen je nach Geschmack."
+      ]
+    },
+    {
+      "id": "kartoffel", "name": "Kartoffel", "botanisch": "Solanum tuberosum", "emoji": "🥔",
+      "kategorie": "Knollen", "familie": "Nachtschattengewächse", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Die wichtigste Kalorienquelle im Selbstversorgergarten – und der beste Bodenlockerer.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 4, "bis": 5.5 }],
+        "ernte": [{ "von": 6.5, "bis": 10 }]
+      },
+      "standort": "Sonnig", "boden": "Locker, humos, leicht sauer, nicht frisch gekalkt", "wasser": 2, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "10 cm tief, Keime nach oben", "keimdauer": "14–21 Tage bis zum Durchtrieb", "keimtemperatur": "8–12 °C Bodentemperatur", "lichtkeimer": false,
+      "abstand": "70 × 35 cm", "kulturdauer": "90–150 Tage", "ertrag": "3–5 kg je m²", "lagerung": "5–7 Monate dunkel bei 4–8 °C, nie neben Äpfeln",
+      "ernteinfo": "Frühkartoffeln ab Blühende, Lagerkartoffeln wenn das Kraut vollständig abgestorben ist. Danach 2 Wochen abtrocknen lassen.",
+      "nachbarn_gut": ["Dicke Bohne", "Kohlarten", "Spinat", "Kümmel", "Ringelblume"],
+      "nachbarn_schlecht": ["Tomate", "Gurke", "Sonnenblume", "Sellerie"],
+      "aufgaben": [
+        { "titel": "Vorkeimen", "von": 2.5, "bis": 4, "text": "Ab Ende Februar hell und kühl (10–15 °C) in Kisten vorkeimen – bringt 2–3 Wochen Vorsprung." },
+        { "titel": "Anhäufeln", "von": 5, "bis": 6.5, "text": "Zwei- bis dreimal Erde anhäufeln, sobald das Kraut 20 cm hoch ist. Schützt vor Frost und vor grünen Knollen." },
+        { "titel": "Kartoffelkäfer absammeln", "von": 5.5, "bis": 8, "text": "Ab Mai regelmäßig Blattunterseiten nach orangen Eigelegen und Larven absuchen." }
+      ],
+      "tipps": [
+        "Grüne Stellen und Keime enthalten Solanin – großzügig wegschneiden.",
+        "4 Jahre Anbaupause einhalten, nie nach oder neben Tomaten.",
+        "Nie eigene Speisekartoffeln als Saatgut verwenden, wenn die Ernte krank war – lieber zertifiziertes Pflanzgut."
+      ]
+    },
+    {
+      "id": "suesskartoffel", "name": "Süßkartoffel", "botanisch": "Ipomoea batatas", "emoji": "🍠",
+      "kategorie": "Knollen", "familie": "Windengewächse", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Braucht Wärme und Platz, liefert dafür einen Ertrag, der überrascht.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4.5 }],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 5.5, "bis": 6.5 }],
+        "ernte": [{ "von": 9.5, "bis": 10.5 }]
+      },
+      "standort": "Vollsonnig, sehr warm, gern unter Folie", "boden": "Locker, sandig, warm, durchlässig", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Stecklinge 10 cm tief einsetzen", "keimdauer": "Als Steckling, keine Samenkultur", "keimtemperatur": "20–25 °C", "lichtkeimer": false,
+      "abstand": "80 × 40 cm", "kulturdauer": "140–160 Tage", "ertrag": "2–4 kg je m²", "lagerung": "4–6 Monate bei 13–15 °C, nach 1–2 Wochen Nachreifung bei 25 °C",
+      "ernteinfo": "Vor dem ersten Frost ernten, sehr vorsichtig graben – die Knollen sind druckempfindlich.",
+      "nachbarn_gut": ["Buschbohne", "Zwiebel"],
+      "nachbarn_schlecht": ["Kartoffel"],
+      "aufgaben": [
+        { "titel": "Stecklinge ziehen", "von": 3, "bis": 4.5, "text": "Eine Knolle halb in Wasser stellen – sie treibt Sprossen, die man abbricht und bewurzelt." },
+        { "titel": "Nachreifen (Curing)", "von": 10, "bis": 10.5, "text": "Nach der Ernte 1–2 Wochen warm und feucht lagern. Erst dadurch werden sie süß und lagerfähig." }
+      ],
+      "tipps": [
+        "Schwarze Mulchfolie erhöht die Bodentemperatur und damit den Ertrag deutlich.",
+        "Die Blätter sind essbar und schmecken wie Spinat."
+      ]
+    },
+    {
+      "id": "topinambur", "name": "Topinambur", "botanisch": "Helianthus tuberosus", "emoji": "🌻",
+      "kategorie": "Knollen", "familie": "Korbblütler", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Einmal gepflanzt, für immer da. Winterhart, ertragreich – und praktisch nicht mehr loszuwerden.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 3, "bis": 5 }, { "von": 10, "bis": 11 }],
+        "ernte": [{ "von": 10, "bis": 12 }, { "von": 1, "bis": 4 }]
+      },
+      "standort": "Sonnig, gern als Sichtschutz (wird 2–3 m hoch)", "boden": "Anspruchslos, locker", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "10 cm", "keimdauer": "Austrieb nach 3–4 Wochen", "keimtemperatur": "8–12 °C", "lichtkeimer": false,
+      "abstand": "60 × 40 cm", "kulturdauer": "180–210 Tage", "ertrag": "3–5 kg je m²", "lagerung": "Im Boden lassen – außerhalb der Erde trocknen die Knollen schnell aus",
+      "ernteinfo": "Ab Oktober den ganzen Winter über nach Bedarf ausgraben. Frost schadet nicht.",
+      "nachbarn_gut": ["Wird meist separat gepflanzt"],
+      "nachbarn_schlecht": ["Alles Niedrige – Topinambur beschattet stark"],
+      "aufgaben": [
+        { "titel": "Ausbreitung begrenzen", "von": 4, "bis": 10, "text": "Wurzelsperre einbauen oder das Beet konsequent abgrenzen. Jede vergessene Knolle wird zur neuen Pflanze." },
+        { "titel": "Stängel zurückschneiden", "von": 11, "bis": 11.5, "text": "Nach dem Absterben die Stängel abschneiden – erleichtert die Winterernte." }
+      ],
+      "tipps": [
+        "Enthält Inulin statt Stärke – gut für Diabetiker, kann aber blähend wirken.",
+        "Sehr guter Windschutz und Bienenweide im Spätsommer.",
+        "Standort mit Bedacht wählen: Topinambur bleibt, wo er einmal ist."
+      ]
+    },
+    {
+      "id": "basilikum", "name": "Basilikum", "botanisch": "Ocimum basilicum", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Lippenblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Wärmeliebend und durstig – aber falsch gegossen gibt er sofort auf.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 5 }],
+        "direktsaat": [{ "von": 5.5, "bis": 6.5 }],
+        "pflanzen": [{ "von": 5.5, "bis": 6.5 }],
+        "ernte": [{ "von": 6, "bis": 10 }]
+      },
+      "standort": "Vollsonnig, warm, windgeschützt", "boden": "Humos, locker, durchlässig", "wasser": 3, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "7–14 Tage", "keimtemperatur": "20–25 °C", "lichtkeimer": true,
+      "abstand": "25 × 20 cm", "kulturdauer": "60–80 Tage", "ertrag": "Laufende Ernte über den Sommer", "lagerung": "Einfrieren oder als Pesto einlegen – Trocknen zerstört das Aroma",
+      "ernteinfo": "Immer ganze Triebspitzen über einem Blattpaar abschneiden, nie einzelne Blätter zupfen.",
+      "nachbarn_gut": ["Tomate", "Paprika", "Gurke", "Zucchini"],
+      "nachbarn_schlecht": ["Rauke", "Salbei"],
+      "aufgaben": [
+        { "titel": "Regelmäßig entspitzen", "von": 6, "bis": 9, "text": "Triebspitzen abschneiden, bevor sich Blüten bilden – die Pflanze verzweigt und bleibt buschig." }
+      ],
+      "tipps": [
+        "Morgens von unten gießen, nie über die Blätter – sonst droht Falscher Mehltau.",
+        "Supermarkt-Basilikum überlebt länger, wenn man den Topfballen in 3–4 Teile trennt und einzeln pflanzt.",
+        "Als Nachbar der Tomate hält er Weiße Fliege fern."
+      ]
+    },
+    {
+      "id": "petersilie", "name": "Petersilie", "botanisch": "Petroselinum crispum", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Doldenblütler", "schwierigkeit": 2, "mehrjaehrig": false, "frosthart": true,
+      "kurz": "Zweijährig, langsam keimend und eigen beim Standort – dafür fast winterhart.",
+      "zeiten": {
+        "vorziehen": [{ "von": 2.5, "bis": 4 }],
+        "direktsaat": [{ "von": 3.5, "bis": 8 }],
+        "pflanzen": [{ "von": 4, "bis": 6 }],
+        "ernte": [{ "von": 5, "bis": 12 }, { "von": 1, "bis": 5 }]
+      },
+      "standort": "Halbschattig bis sonnig", "boden": "Humos, tiefgründig, gleichmäßig feucht", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1 cm", "keimdauer": "21–28 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "25 × 10 cm", "kulturdauer": "70–90 Tage", "ertrag": "Laufende Ernte", "lagerung": "Einfrieren (gehackt) – behält so am meisten Aroma",
+      "ernteinfo": "Äußere Stängel bodennah abschneiden, das Herz stehen lassen.",
+      "nachbarn_gut": ["Tomate", "Radieschen", "Gurke", "Zwiebel"],
+      "nachbarn_schlecht": ["Kopfsalat", "Möhre", "Sellerie"],
+      "aufgaben": [
+        { "titel": "Im zweiten Jahr räumen", "von": 5, "bis": 6, "text": "Petersilie ist zweijährig und schießt im zweiten Jahr. Blühende Pflanzen entfernen und neu säen." }
+      ],
+      "tipps": [
+        "Keimt sehr langsam – Radieschen als Markiersaat dazwischen streuen.",
+        "Nie zweimal hintereinander an dieselbe Stelle (Petersilienmüdigkeit), 4 Jahre Pause.",
+        "Unter Vlies erntet man bis in den Winter hinein."
+      ]
+    },
+    {
+      "id": "schnittlauch", "name": "Schnittlauch", "botanisch": "Allium schoenoprasum", "emoji": "🌱",
+      "kategorie": "Kräuter", "familie": "Amaryllisgewächse", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Einmal gepflanzt, jahrzehntelang da. Das pflegeleichteste Küchenkraut überhaupt.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [{ "von": 4, "bis": 6 }],
+        "pflanzen": [{ "von": 4, "bis": 9 }],
+        "ernte": [{ "von": 4, "bis": 10 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, gleichmäßig feucht, nährstoffreich", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1 cm", "keimdauer": "14–21 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "25 × 25 cm", "kulturdauer": "Ab dem 2. Jahr voll ertragsfähig", "ertrag": "Mehrere Schnitte pro Saison", "lagerung": "Gehackt einfrieren",
+      "ernteinfo": "Halme 3 cm über dem Boden abschneiden, nie einzeln zupfen. Treibt 3–4 Mal pro Jahr neu aus.",
+      "nachbarn_gut": ["Möhre", "Tomate", "Erdbeere", "Rose"],
+      "nachbarn_schlecht": ["Bohne", "Erbse"],
+      "aufgaben": [
+        { "titel": "Blüten abschneiden", "von": 5, "bis": 6.5, "text": "Blütenstiele entfernen, sonst werden die Halme hart. Die Blüten sind essbar und dekorativ." },
+        { "titel": "Horst teilen", "von": 9, "bis": 10, "text": "Alle 3–4 Jahre den Horst ausgraben und teilen – verjüngt die Pflanze und liefert neue Stöcke." }
+      ],
+      "tipps": [
+        "Im Herbst einen Horst eintopfen und ins Haus holen – liefert frisches Grün im Winter.",
+        "Nach jedem Schnitt etwas Kompost geben."
+      ]
+    },
+    {
+      "id": "dill", "name": "Dill", "botanisch": "Anethum graveolens", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Doldenblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Sät sich selbst aus und taucht ab dann jedes Jahr von allein im Beet auf.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 4, "bis": 8 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 5.5, "bis": 10 }]
+      },
+      "standort": "Sonnig, windgeschützt", "boden": "Humos, locker, gleichmäßig feucht", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "10–20 Tage", "keimtemperatur": "12–18 °C", "lichtkeimer": false,
+      "abstand": "25 × 5 cm", "kulturdauer": "50–70 Tage", "ertrag": "Laufende Ernte", "lagerung": "Einfrieren; Dolden für Einlegegurken trocknen",
+      "ernteinfo": "Blattdill jung ernten. Die Blütendolden für Gurkeneinlegen bei beginnender Samenreife schneiden.",
+      "nachbarn_gut": ["Gurke", "Rote Bete", "Zwiebel", "Kohlarten"],
+      "nachbarn_schlecht": ["Möhre", "Fenchel", "Kümmel"],
+      "aufgaben": [
+        { "titel": "Alle 3 Wochen nachsäen", "von": 4, "bis": 7.5, "text": "Dill schießt schnell – nur regelmäßige Nachsaat sichert durchgehend Blattdill." }
+      ],
+      "tipps": [
+        "Verträgt sich nicht mit Möhren – bei Doldenblütlern auf Abstand achten.",
+        "Ein paar Pflanzen blühen lassen: Dill zieht Schwebfliegen an, deren Larven Blattläuse fressen."
+      ]
+    },
+    {
+      "id": "koriander", "name": "Koriander", "botanisch": "Coriandrum sativum", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Doldenblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Zwei Kulturen in einer: Blattkoriander im Frühjahr, Samen im Spätsommer.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [{ "von": 4, "bis": 8 }],
+        "pflanzen": [],
+        "ernte": [{ "von": 5.5, "bis": 10 }]
+      },
+      "standort": "Sonnig bis halbschattig, für Blattnutzung lieber halbschattig", "boden": "Locker, durchlässig, humos", "wasser": 2, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1–2 cm", "keimdauer": "10–20 Tage", "keimtemperatur": "15–20 °C", "lichtkeimer": false,
+      "abstand": "25 × 10 cm", "kulturdauer": "40–60 Tage (Blatt), 100 Tage (Samen)", "ertrag": "Laufende Ernte", "lagerung": "Blätter einfrieren, Samen luftdicht trocken lagern",
+      "ernteinfo": "Blätter jung ernten. Für Samen die Dolden abschneiden, wenn sie braun werden, und nachtrocknen lassen.",
+      "nachbarn_gut": ["Gurke", "Kümmel", "Anis"],
+      "nachbarn_schlecht": ["Fenchel"],
+      "aufgaben": [
+        { "titel": "Samen ernten", "von": 8, "bis": 9, "text": "Dolden mit Papiertüte überstülpen und abschneiden – so geht kein Samen verloren." }
+      ],
+      "tipps": [
+        "Für Blattkoriander schossfeste Sorten wählen und halbschattig säen.",
+        "Selbst geernteter Koriandersamen keimt im Folgejahr problemlos."
+      ]
+    },
+    {
+      "id": "thymian", "name": "Thymian", "botanisch": "Thymus vulgaris", "emoji": "🌱",
+      "kategorie": "Kräuter", "familie": "Lippenblütler", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Mag Trockenheit, mageren Boden und Vernachlässigung. Der ideale Anfängerstrauch.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [{ "von": 4.5, "bis": 6 }],
+        "pflanzen": [{ "von": 4.5, "bis": 9 }],
+        "ernte": [{ "von": 5, "bis": 10 }]
+      },
+      "standort": "Vollsonnig, warm, trocken", "boden": "Mager, sandig, kalkhaltig, sehr durchlässig", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "14–21 Tage", "keimtemperatur": "18–22 °C", "lichtkeimer": true,
+      "abstand": "30 × 25 cm", "kulturdauer": "Ab dem 2. Jahr voll ertragsfähig", "ertrag": "Mehrere Schnitte pro Saison", "lagerung": "Hervorragend zu trocknen – gewinnt dabei sogar an Aroma",
+      "ernteinfo": "Kurz vor der Blüte hat Thymian das stärkste Aroma. Nur die weichen Triebe schneiden, nie ins alte Holz.",
+      "nachbarn_gut": ["Kohlarten", "Erdbeere", "Rosmarin", "Salbei", "Lavendel"],
+      "nachbarn_schlecht": ["Majoran"],
+      "aufgaben": [
+        { "titel": "Rückschnitt", "von": 4, "bis": 4.5, "text": "Im Frühjahr um ein Drittel einkürzen, damit die Pflanze nicht verholzt und von innen kahl wird." }
+      ],
+      "tipps": [
+        "Staunässe ist der häufigste Todesgrund – im Zweifel Sand oder Kies untermischen.",
+        "Niemals düngen: magerer Boden bringt das intensivste Aroma.",
+        "Winterhart, freut sich in rauen Lagen aber über etwas Reisig."
+      ]
+    },
+    {
+      "id": "rosmarin", "name": "Rosmarin", "botanisch": "Salvia rosmarinus", "emoji": "🌲",
+      "kategorie": "Kräuter", "familie": "Lippenblütler", "schwierigkeit": 2, "mehrjaehrig": true, "frosthart": false,
+      "kurz": "Mediterran und immergrün – bei uns überlebt er den Winter nur mit Schutz oder im Kübel.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 5, "bis": 8 }],
+        "ernte": [{ "von": 1, "bis": 12 }]
+      },
+      "standort": "Vollsonnig, warm, geschützt vor Ostwind", "boden": "Mager, sandig, kalkhaltig, sehr durchlässig", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "21–30 Tage", "keimtemperatur": "20–25 °C", "lichtkeimer": true,
+      "abstand": "50 × 50 cm", "kulturdauer": "Ab dem 2. Jahr voll ertragsfähig", "ertrag": "Ganzjährige Ernte", "lagerung": "Frisch verfügbar, alternativ trocknen",
+      "ernteinfo": "Ganzjährig einzelne Triebe schneiden, im Winter sparsam.",
+      "nachbarn_gut": ["Thymian", "Salbei", "Lavendel", "Kohlarten"],
+      "nachbarn_schlecht": ["Basilikum (andere Wasseransprüche)"],
+      "aufgaben": [
+        { "titel": "Winterschutz", "von": 11, "bis": 12, "text": "Mit Vlies und Reisig abdecken oder den Kübel frostfrei und hell bei 5–10 °C überwintern." },
+        { "titel": "Formschnitt", "von": 4, "bis": 5, "text": "Nach dem Winter auslichten – nie ins alte Holz schneiden, dort treibt er nicht mehr aus." }
+      ],
+      "tipps": [
+        "Winterharte Sorten wie 'Arp' oder 'Veitshöchheim' wählen.",
+        "Im Kübel gedeiht er zuverlässiger als im Beet – vor allem in rauen Lagen.",
+        "Vermehrung über Stecklinge ist deutlich einfacher als über Samen."
+      ]
+    },
+    {
+      "id": "salbei", "name": "Salbei", "botanisch": "Salvia officinalis", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Lippenblütler", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Winterhart, anspruchslos, dazu Heilpflanze und Bienenweide in einem.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [{ "von": 4.5, "bis": 6 }],
+        "pflanzen": [{ "von": 4.5, "bis": 9 }],
+        "ernte": [{ "von": 5, "bis": 10 }]
+      },
+      "standort": "Vollsonnig, warm", "boden": "Durchlässig, kalkhaltig, eher mager", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "1 cm", "keimdauer": "14–21 Tage", "keimtemperatur": "18–22 °C", "lichtkeimer": false,
+      "abstand": "40 × 40 cm", "kulturdauer": "Ab dem 2. Jahr voll ertragsfähig", "ertrag": "Mehrere Schnitte pro Saison", "lagerung": "Gut zu trocknen, behält das Aroma sehr lange",
+      "ernteinfo": "Junge Blätter kurz vor der Blüte ernten – dann ist das Aroma am stärksten.",
+      "nachbarn_gut": ["Kohlarten", "Möhre", "Erdbeere", "Rosmarin", "Thymian"],
+      "nachbarn_schlecht": ["Gurke", "Basilikum"],
+      "aufgaben": [
+        { "titel": "Rückschnitt", "von": 4, "bis": 4.5, "text": "Im Frühjahr kräftig einkürzen, aber nicht ins alte Holz – hält die Pflanze kompakt." }
+      ],
+      "tipps": [
+        "Zwischen Kohl gepflanzt hält er den Kohlweißling fern.",
+        "Nach 4–5 Jahren verholzt der Strauch – dann durch Stecklinge erneuern."
+      ]
+    },
+    {
+      "id": "oregano", "name": "Oregano", "botanisch": "Origanum vulgare", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Lippenblütler", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Wilder Majoran: winterhart, ausbreitungsfreudig und ein Magnet für Bienen.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4.5 }],
+        "direktsaat": [{ "von": 4.5, "bis": 6 }],
+        "pflanzen": [{ "von": 5, "bis": 9 }],
+        "ernte": [{ "von": 6, "bis": 10 }]
+      },
+      "standort": "Vollsonnig, warm, trocken", "boden": "Mager, kalkhaltig, durchlässig", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "10–20 Tage", "keimtemperatur": "18–22 °C", "lichtkeimer": true,
+      "abstand": "30 × 25 cm", "kulturdauer": "Ab dem 2. Jahr voll ertragsfähig", "ertrag": "Zwei Schnitte pro Saison", "lagerung": "Getrocknet aromatischer als frisch – ideal für den Vorrat",
+      "ernteinfo": "Zur Blütezeit ganze Triebe schneiden und kopfüber trocknen.",
+      "nachbarn_gut": ["Thymian", "Salbei", "Kohlarten", "Gurke"],
+      "nachbarn_schlecht": [],
+      "aufgaben": [
+        { "titel": "Ernte zur Blüte", "von": 7, "bis": 8, "text": "Der beste Erntezeitpunkt für den Vorrat: bei beginnender Blüte, an einem trockenen Vormittag." }
+      ],
+      "tipps": [
+        "Griechischer Oregano (subsp. hirtum) hat das kräftigste Aroma.",
+        "Breitet sich über Ausläufer aus – gelegentlich eingrenzen."
+      ]
+    },
+    {
+      "id": "pfefferminze", "name": "Pfefferminze", "botanisch": "Mentha × piperita", "emoji": "🌱",
+      "kategorie": "Kräuter", "familie": "Lippenblütler", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Wuchert ohne Wurzelsperre durch das halbe Beet – aber liefert Tee für das ganze Jahr.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 4, "bis": 9 }],
+        "ernte": [{ "von": 5, "bis": 10 }]
+      },
+      "standort": "Halbschattig bis sonnig", "boden": "Humos, feucht, nährstoffreich", "wasser": 3, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Vermehrung über Ausläufer oder Stecklinge", "keimdauer": "Keine Samenkultur (Hybride)", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "40 × 30 cm", "kulturdauer": "Ab dem 1. Jahr erntefähig", "ertrag": "Zwei bis drei Schnitte pro Saison", "lagerung": "Sehr gut zu trocknen für Tee",
+      "ernteinfo": "Kurz vor der Blüte schneiden – dann ist der Mentholgehalt am höchsten.",
+      "nachbarn_gut": ["Kohlarten", "Tomate"],
+      "nachbarn_schlecht": ["Kamille", "Petersilie"],
+      "aufgaben": [
+        { "titel": "Wurzelsperre setzen", "von": 4, "bis": 9, "text": "Unbedingt in einen Topf oder mit Rhizomsperre pflanzen – sonst übernimmt die Minze das Beet." },
+        { "titel": "Rückschnitt nach der Blüte", "von": 8, "bis": 8.5, "text": "Bodennah zurückschneiden – dann kommt ein frischer zweiter Aufwuchs." }
+      ],
+      "tipps": [
+        "Alle 3 Jahre umsetzen, sonst lässt die Wüchsigkeit nach (Minzenmüdigkeit).",
+        "Marokkanische Minze für Tee, Pfefferminze für Heilzwecke."
+      ]
+    },
+    {
+      "id": "liebstoeckel", "name": "Liebstöckel (Maggikraut)", "botanisch": "Levisticum officinale", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Doldenblütler", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Eine Pflanze reicht für ein ganzes Dorf – wird bis zu 2 m hoch und lebt jahrzehntelang.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3, "bis": 4 }],
+        "direktsaat": [{ "von": 4, "bis": 5 }, { "von": 9, "bis": 10 }],
+        "pflanzen": [{ "von": 4, "bis": 9 }],
+        "ernte": [{ "von": 5, "bis": 10 }]
+      },
+      "standort": "Sonnig bis halbschattig, viel Platz", "boden": "Tiefgründig, humos, feucht, nährstoffreich", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "1 cm (Kaltkeimer)", "keimdauer": "20–30 Tage", "keimtemperatur": "Kältereiz hilft, danach 15–18 °C", "lichtkeimer": false,
+      "abstand": "80 × 80 cm", "kulturdauer": "Ab dem 2. Jahr voll ertragsfähig", "ertrag": "Sehr hoch – eine Pflanze genügt", "lagerung": "Blätter trocknen oder einfrieren",
+      "ernteinfo": "Junge Blätter laufend ernten. Sparsam verwenden, das Aroma ist sehr intensiv.",
+      "nachbarn_gut": ["Kartoffel", "Kohlarten"],
+      "nachbarn_schlecht": ["Möhre", "Sellerie", "Petersilie"],
+      "aufgaben": [
+        { "titel": "Blütenstände entfernen", "von": 6, "bis": 7, "text": "Blüten ausschneiden, damit die Pflanze weiter frisches Blattwerk bildet." },
+        { "titel": "Rückschnitt", "von": 10, "bis": 11, "text": "Im Herbst bodennah zurückschneiden – treibt im Frühjahr kräftig neu aus." }
+      ],
+      "tipps": [
+        "Der typische Suppengeschmack – aber nicht mit Maggi verwandt.",
+        "Sehr langlebig: eine gut platzierte Pflanze hält 15 Jahre und länger."
+      ]
+    },
+    {
+      "id": "bohnenkraut", "name": "Bohnenkraut", "botanisch": "Satureja hortensis", "emoji": "🌿",
+      "kategorie": "Kräuter", "familie": "Lippenblütler", "schwierigkeit": 1, "mehrjaehrig": false, "frosthart": false,
+      "kurz": "Der beste Nachbar für Bohnen: schmeckt dazu und hält die Schwarze Bohnenlaus fern.",
+      "zeiten": {
+        "vorziehen": [{ "von": 3.5, "bis": 4.5 }],
+        "direktsaat": [{ "von": 5, "bis": 6.5 }],
+        "pflanzen": [{ "von": 5, "bis": 6 }],
+        "ernte": [{ "von": 6.5, "bis": 9.5 }]
+      },
+      "standort": "Vollsonnig, warm", "boden": "Locker, durchlässig, kalkhaltig", "wasser": 1, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "Nur andrücken (Lichtkeimer)", "keimdauer": "10–20 Tage", "keimtemperatur": "18–22 °C", "lichtkeimer": true,
+      "abstand": "25 × 15 cm", "kulturdauer": "60–80 Tage", "ertrag": "Ein bis zwei Schnitte", "lagerung": "Sehr gut zu trocknen",
+      "ernteinfo": "Kurz vor oder zu Beginn der Blüte ernten – dann ist das Aroma am stärksten.",
+      "nachbarn_gut": ["Buschbohne", "Stangenbohne", "Rote Bete", "Kopfsalat"],
+      "nachbarn_schlecht": ["Zwiebel", "Petersilie"],
+      "aufgaben": [
+        { "titel": "Zwischen die Bohnen säen", "von": 5, "bis": 6, "text": "Direkt in die Bohnenreihen säen – der beste Pflanzenschutz gegen Schwarze Bohnenlaus." }
+      ],
+      "tipps": [
+        "Wirkt blähungshemmend – ein Zweig in jedem Bohnentopf.",
+        "Winter-Bohnenkraut (Satureja montana) ist die mehrjährige, winterharte Alternative."
+      ]
+    },
+    {
+      "id": "erdbeere", "name": "Erdbeere", "botanisch": "Fragaria × ananassa", "emoji": "🍓",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Rosengewächse", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Im August gepflanzt, im Juni geerntet. Nach drei Jahren wird das Beet erneuert.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 7.5, "bis": 9 }, { "von": 4, "bis": 5 }],
+        "ernte": [{ "von": 5.5, "bis": 7 }]
+      },
+      "standort": "Sonnig, luftig", "boden": "Humos, leicht sauer, durchlässig, nicht staunass", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Herzknospe muss über der Erde bleiben", "keimdauer": "Vermehrung über Ausläufer", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "60 × 30 cm", "kulturdauer": "Ernte im Folgejahr nach der Pflanzung", "ertrag": "0,3–0,5 kg je Pflanze", "lagerung": "1–2 Tage frisch, sehr gut einzufrieren oder als Marmelade",
+      "ernteinfo": "Mit Kelch pflücken, dann bleiben die Früchte länger frisch. Am besten morgens ernten.",
+      "nachbarn_gut": ["Knoblauch", "Zwiebel", "Spinat", "Kopfsalat", "Borretsch"],
+      "nachbarn_schlecht": ["Kohlarten", "Kartoffel"],
+      "aufgaben": [
+        { "titel": "Stroh unterlegen", "von": 5, "bis": 5.5, "text": "Vor der Fruchtreife Stroh oder Holzwolle unterlegen – hält die Früchte sauber und trocken." },
+        { "titel": "Nach der Ernte ausputzen", "von": 7, "bis": 8, "text": "Alte und kranke Blätter entfernen, Ausläufer der besten Pflanzen für neue Beete bewurzeln lassen." },
+        { "titel": "Neues Beet anlegen", "von": 8, "bis": 9, "text": "Die Pflanzung im August bringt im Folgejahr die volle Ernte. Später gepflanzt fällt der Ertrag deutlich ab." }
+      ],
+      "tipps": [
+        "Nach 3 Jahren das Beet an eine neue Stelle verlegen – Erdbeeren sind selbstunverträglich.",
+        "Monatserdbeeren tragen von Juni bis Oktober und brauchen kein Umsetzen.",
+        "Nie über die Blätter gießen, sonst kommt Grauschimmel."
+      ]
+    },
+    {
+      "id": "rhabarber", "name": "Rhabarber", "botanisch": "Rheum rhabarbarum", "emoji": "🌱",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Knöterichgewächse", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Einmal pflanzen, 10 Jahre ernten. Nur die erste Saison muss man ihn in Ruhe lassen.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 10, "bis": 11 }, { "von": 3, "bis": 4 }],
+        "ernte": [{ "von": 4, "bis": 6.5 }]
+      },
+      "standort": "Sonnig bis halbschattig, viel Platz (1 m²)", "boden": "Tiefgründig, humos, sehr nährstoffreich, feucht", "wasser": 3, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "Knospen 3–5 cm mit Erde bedecken", "keimdauer": "Vermehrung durch Teilung", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "100 × 100 cm", "kulturdauer": "Erste volle Ernte im 2.–3. Jahr", "ertrag": "2–4 kg je Pflanze", "lagerung": "Frisch etwa eine Woche, sehr gut einzufrieren",
+      "ernteinfo": "Stiele nie abschneiden, sondern seitlich herausdrehen. Immer nur die Hälfte der Stiele ernten.",
+      "nachbarn_gut": ["Spinat", "Kohlarten", "Buschbohne"],
+      "nachbarn_schlecht": ["Kartoffel"],
+      "aufgaben": [
+        { "titel": "Ernteschluss einhalten", "von": 6.5, "bis": 6.5, "text": "Ab Ende Juni nicht mehr ernten – die Pflanze muss Reserven für das nächste Jahr bilden. Zudem steigt der Oxalsäuregehalt." },
+        { "titel": "Blütenstände ausbrechen", "von": 5, "bis": 6, "text": "Blütenschäfte sofort tief herausbrechen, sie kosten enorm viel Kraft." },
+        { "titel": "Kompost geben", "von": 10, "bis": 11, "text": "Im Herbst großzügig Kompost oder verrotteten Mist auflegen – Rhabarber ist ein starker Zehrer." }
+      ],
+      "tipps": [
+        "Die Blätter sind giftig (Oxalsäure) und gehören nicht in die Küche, aber auf den Kompost.",
+        "Alle 8–10 Jahre den Wurzelstock teilen und verjüngen."
+      ]
+    },
+    {
+      "id": "spargel", "name": "Spargel", "botanisch": "Asparagus officinalis", "emoji": "🌱",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Spargelgewächse", "schwierigkeit": 3, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Drei Jahre Geduld, danach 15 Jahre Ernte. Das langfristigste Projekt im Gemüsegarten.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 3.5, "bis": 5 }],
+        "ernte": [{ "von": 4.5, "bis": 6.5 }]
+      },
+      "standort": "Vollsonnig, windgeschützt", "boden": "Tiefgründig, sandig, locker, humos, keinesfalls staunass", "wasser": 2, "naehrstoffe": "Starkzehrer",
+      "saattiefe": "Wurzelkronen 20–30 cm tief in Gräben legen", "keimdauer": "Pflanzung über einjährige Wurzelkronen", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "150 × 40 cm", "kulturdauer": "Erste Ernte im 3. Standjahr", "ertrag": "0,3–0,5 kg je Pflanze und Jahr", "lagerung": "Frisch 3–4 Tage in feuchtem Tuch, gut einzufrieren",
+      "ernteinfo": "Traditionell endet die Ernte am 24. Juni (Johannistag). Danach muss das Kraut wachsen dürfen.",
+      "nachbarn_gut": ["Tomate", "Petersilie", "Ringelblume"],
+      "nachbarn_schlecht": ["Zwiebel", "Knoblauch", "Rote Bete"],
+      "aufgaben": [
+        { "titel": "Ernteschluss 24. Juni", "von": 6.5, "bis": 6.5, "text": "Ab Johannistag nicht mehr stechen – das Laub muss bis zum Herbst Reserven für das nächste Jahr einlagern." },
+        { "titel": "Damm aufhäufeln", "von": 4, "bis": 4.5, "text": "Für Bleichspargel im April einen 30–40 cm hohen Damm aufziehen. Grünspargel braucht das nicht." },
+        { "titel": "Kraut abschneiden", "von": 11, "bis": 12, "text": "Erst wenn das Laub vollständig gelb ist, bodennah abschneiden und entsorgen (nicht kompostieren)." }
+      ],
+      "tipps": [
+        "Grünspargel ist deutlich einfacher: kein Damm, keine Stechkunst, mehr Vitamine.",
+        "Im Pflanzjahr und im zweiten Jahr gar nicht ernten – das zahlt sich über 15 Jahre aus.",
+        "Standortwahl ist endgültig: Spargel wird nicht umgesetzt."
+      ]
+    },
+    {
+      "id": "himbeere", "name": "Himbeere", "botanisch": "Rubus idaeus", "emoji": "🫐",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Rosengewächse", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Sommer- oder Herbsthimbeere – Herbstsorten sind pflegeleichter und madenfrei.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 10, "bis": 11.5 }, { "von": 3, "bis": 4 }],
+        "ernte": [{ "von": 6.5, "bis": 7.5 }, { "von": 8, "bis": 10 }]
+      },
+      "standort": "Sonnig bis halbschattig, windgeschützt", "boden": "Humos, leicht sauer, locker, nicht staunass", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Flach pflanzen, die Wurzeln liegen dicht unter der Oberfläche", "keimdauer": "Vermehrung über Wurzelausläufer", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "150 × 40 cm an der Rankhilfe", "kulturdauer": "Erste Ernte im Folgejahr", "ertrag": "1–2 kg je laufendem Meter", "lagerung": "1–2 Tage frisch, sehr gut einzufrieren",
+      "ernteinfo": "Sommerhimbeeren tragen am zweijährigen Holz, Herbsthimbeeren am diesjährigen.",
+      "nachbarn_gut": ["Knoblauch", "Ringelblume", "Kapuzinerkresse"],
+      "nachbarn_schlecht": ["Erdbeere", "Kartoffel", "Brombeere"],
+      "aufgaben": [
+        { "titel": "Sommersorten schneiden", "von": 7, "bis": 8, "text": "Abgetragene Ruten direkt nach der Ernte bodennah entfernen, 8–10 junge Ruten je Meter stehen lassen." },
+        { "titel": "Herbstsorten schneiden", "von": 11, "bis": 2, "text": "Alle Ruten komplett bodennah abschneiden. Einfacher geht Obstbaumschnitt nicht." },
+        { "titel": "Mulchen", "von": 4, "bis": 5, "text": "Flach wurzelnd und trockenheitsempfindlich – eine Mulchschicht ist fast Pflicht." }
+      ],
+      "tipps": [
+        "Herbsthimbeeren umgehen die Himbeerkäfer-Made komplett.",
+        "Nie tief hacken – die Wurzeln liegen direkt unter der Oberfläche.",
+        "Ausläufer konsequent begrenzen, sonst wandert die Reihe durchs Beet."
+      ]
+    },
+    {
+      "id": "johannisbeere", "name": "Johannisbeere", "botanisch": "Ribes rubrum / nigrum", "emoji": "🍇",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Stachelbeergewächse", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Der pflegeleichteste Beerenstrauch: viel Ertrag, wenig Ansprüche, lange Lebensdauer.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 10, "bis": 11.5 }, { "von": 3, "bis": 4 }],
+        "ernte": [{ "von": 6.5, "bis": 8 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Humos, tiefgründig, gleichmäßig feucht", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "Eine Handbreit tiefer als im Topf pflanzen", "keimdauer": "Vermehrung über Steckhölzer", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "150 × 150 cm", "kulturdauer": "Erste Ernte im 2. Jahr", "ertrag": "3–6 kg je Strauch", "lagerung": "Wenige Tage frisch, sehr gut als Gelee, Saft oder tiefgefroren",
+      "ernteinfo": "Ganze Rispen ernten, nicht einzelne Beeren – geht schneller und schont die Früchte.",
+      "nachbarn_gut": ["Knoblauch", "Ringelblume", "Kapuzinerkresse"],
+      "nachbarn_schlecht": ["Stachelbeere (gleiche Krankheiten)"],
+      "aufgaben": [
+        { "titel": "Auslichten", "von": 7, "bis": 8, "text": "Nach der Ernte die ältesten Triebe (ab 4 Jahre) bodennah entfernen. 8–10 Triebe verschiedenen Alters stehen lassen." },
+        { "titel": "Kompost geben", "von": 3, "bis": 4, "text": "Im Frühjahr Kompost flach einarbeiten – die Wurzeln liegen oberflächennah." }
+      ],
+      "tipps": [
+        "Schwarze Johannisbeeren tragen am einjährigen Holz und brauchen stärkeren Rückschnitt.",
+        "Steckhölzer im Winter schneiden – Johannisbeeren bewurzeln nahezu von allein.",
+        "Ein einziger alter Strauch deckt den Marmeladenbedarf einer Familie."
+      ]
+    },
+    {
+      "id": "stachelbeere", "name": "Stachelbeere", "botanisch": "Ribes uva-crispa", "emoji": "🫒",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Stachelbeergewächse", "schwierigkeit": 2, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Robust und ertragreich – die einzige Herausforderung ist der Mehltau (und die Stacheln).",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 10, "bis": 11.5 }, { "von": 3, "bis": 4 }],
+        "ernte": [{ "von": 6, "bis": 8 }]
+      },
+      "standort": "Sonnig bis halbschattig, luftig", "boden": "Humos, durchlässig, kalkhaltig", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "So tief wie im Topf pflanzen", "keimdauer": "Vermehrung über Absenker", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "150 × 150 cm", "kulturdauer": "Erste Ernte im 2. Jahr", "ertrag": "3–5 kg je Strauch", "lagerung": "Etwa eine Woche frisch, gut einzukochen",
+      "ernteinfo": "Grün geerntet zum Einkochen, vollreif als Naschobst – zwei Erntefenster aus einem Strauch.",
+      "nachbarn_gut": ["Knoblauch", "Ringelblume"],
+      "nachbarn_schlecht": ["Johannisbeere"],
+      "aufgaben": [
+        { "titel": "Luftig auslichten", "von": 2, "bis": 3, "text": "Der beste Mehltauschutz ist ein offener Strauchaufbau. Nach innen wachsende Triebe konsequent entfernen." },
+        { "titel": "Mehltau kontrollieren", "von": 5, "bis": 7, "text": "Befallene Triebspitzen sofort herausschneiden und entsorgen, nicht kompostieren." }
+      ],
+      "tipps": [
+        "Mehltauresistente Sorten wählen – das erspart die halbe Arbeit.",
+        "Als Stämmchen gezogen ist die Ernte deutlich angenehmer.",
+        "Nicht zu üppig mit Stickstoff düngen, das fördert Mehltau."
+      ]
+    },
+    {
+      "id": "heidelbeere", "name": "Kulturheidelbeere", "botanisch": "Vaccinium corymbosum", "emoji": "🫐",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Heidekrautgewächse", "schwierigkeit": 2, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Braucht sauren Boden – ohne Moorbeet oder Kübel wird das nichts.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 10, "bis": 11 }, { "von": 3, "bis": 5 }],
+        "ernte": [{ "von": 7, "bis": 9 }]
+      },
+      "standort": "Sonnig bis halbschattig", "boden": "Sauer (pH 4–5), humos, durchlässig – Rhododendronerde oder Nadelstreu", "wasser": 3, "naehrstoffe": "Schwachzehrer",
+      "saattiefe": "Flach pflanzen, Wurzelballen nur leicht bedecken", "keimdauer": "Vermehrung über Stecklinge", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "150 × 120 cm", "kulturdauer": "Erste nennenswerte Ernte im 3. Jahr", "ertrag": "2–5 kg je Strauch", "lagerung": "1–2 Wochen im Kühlschrank, hervorragend einzufrieren",
+      "ernteinfo": "Erst 3–5 Tage nach dem Blaufärben ernten – dann sind die Beeren wirklich süß.",
+      "nachbarn_gut": ["Preiselbeere", "Cranberry", "Rhododendron"],
+      "nachbarn_schlecht": ["Gemüse mit Kalkbedarf"],
+      "aufgaben": [
+        { "titel": "Mit Regenwasser gießen", "von": 4, "bis": 9, "text": "Leitungswasser ist meist zu kalkhaltig und hebt den pH-Wert. Regenwasser verwenden." },
+        { "titel": "Auslichten", "von": 2, "bis": 3, "text": "Ab dem 5. Jahr die ältesten Triebe bodennah entfernen – hält den Strauch im Ertrag." }
+      ],
+      "tipps": [
+        "Mit Nadelstreu oder Rindenmulch mulchen, das hält den pH-Wert niedrig.",
+        "Zwei verschiedene Sorten pflanzen: die Fremdbestäubung steigert den Ertrag deutlich.",
+        "Im Kübel mit Rhododendronerde funktioniert es auch auf dem Balkon."
+      ]
+    },
+    {
+      "id": "brombeere", "name": "Brombeere", "botanisch": "Rubus fruticosus", "emoji": "🫐",
+      "kategorie": "Obst & Mehrjähriges", "familie": "Rosengewächse", "schwierigkeit": 1, "mehrjaehrig": true, "frosthart": true,
+      "kurz": "Sehr ertragreich und anspruchslos – dornenlose Sorten machen sie zum Familienobst.",
+      "zeiten": {
+        "vorziehen": [],
+        "direktsaat": [],
+        "pflanzen": [{ "von": 4, "bis": 5 }, { "von": 10, "bis": 11 }],
+        "ernte": [{ "von": 7.5, "bis": 10 }]
+      },
+      "standort": "Sonnig, warm, an Mauer oder Spalier", "boden": "Humos, tiefgründig, durchlässig", "wasser": 2, "naehrstoffe": "Mittelzehrer",
+      "saattiefe": "So tief wie im Topf", "keimdauer": "Vermehrung über Absenker der Triebspitzen", "keimtemperatur": "–", "lichtkeimer": false,
+      "abstand": "200 × 200 cm am Spalier", "kulturdauer": "Erste Ernte im 2. Jahr", "ertrag": "4–8 kg je Pflanze", "lagerung": "Wenige Tage frisch, sehr gut als Gelee oder tiefgefroren",
+      "ernteinfo": "Vollreif ernten – die Beeren lösen sich dann samt Zapfen leicht vom Strauch.",
+      "nachbarn_gut": ["Knoblauch", "Ringelblume"],
+      "nachbarn_schlecht": ["Himbeere"],
+      "aufgaben": [
+        { "titel": "Abgetragene Ruten entfernen", "von": 10, "bis": 11, "text": "Nach der Ernte die abgetragenen Ruten bodennah abschneiden und die jungen Ruten am Spalier verteilen." },
+        { "titel": "Winterschutz", "von": 11, "bis": 12, "text": "In rauen Lagen die jungen Ruten vom Spalier nehmen, zu Boden legen und mit Reisig abdecken." }
+      ],
+      "tipps": [
+        "Dornenlose Sorten wie 'Navaho' oder 'Loch Ness' sind bei der Ernte eine Wohltat.",
+        "Später Reifezeitpunkt: schließt die Lücke, wenn Himbeeren und Johannisbeeren durch sind."
+      ]
+    }
+  ]
+}

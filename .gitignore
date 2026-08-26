@@ -1,0 +1,13 @@
+# Betriebssystem-Kram
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+
+# Temporaeres
+*.tmp
+_*.tmp

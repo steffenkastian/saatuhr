@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anmelden – PflanzMich</title>
+  <meta name="description" content="Melde dich an, um deine Wunschpflanzen zu speichern und Termine in deinen Kalender zu übernehmen.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+
+  <header class="kopf" data-kopf></header>
+
+  <main data-inhalt></main>
+
+  <footer class="fuss" data-fuss></footer>
+
+  <script src="js/kern.js"></script>
+  <script src="js/bausteine.js"></script>
+  <script src="js/seite-anmelden.js"></script>
+  <script>
+    // Diese Seite kommt ohne die Pflanzendaten aus.
+    (function () {
+      function los() {
+        PM.kopfAufbauen('anmelden');
+        PM.fussAufbauen();
+        PM.seiteAnmelden();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los);
+      else los();
+    })();
+  </script>
+
+</body>
+</html>
