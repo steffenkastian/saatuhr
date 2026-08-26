@@ -1,31 +1,31 @@
 /* ============================================================
-   PflanzMich – Kernmodul
+   SaatUhr – Kernmodul
    Speicher, Anmeldung, Zeitrechnung, Kopfzeile, Kleinkram.
-   Alles hängt am globalen Objekt PM.
+   Alles hängt am globalen Objekt SU.
    ============================================================ */
 
-window.PM = window.PM || {};
+window.SU = window.SU || {};
 
-(function (PM) {
+(function (SU) {
   'use strict';
 
   /* ---------------- Konstanten ---------------- */
 
-  PM.MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+  SU.MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
     'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-  PM.MONATE_KURZ = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun',
+  SU.MONATE_KURZ = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun',
     'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
-  PM.MONATE_BUCHSTABE = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  SU.MONATE_BUCHSTABE = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
   /* Die vier Phasen. Reihenfolge, Farben und Namen sind auf allen
      Seiten identisch – hier ist die einzige Definition. */
-  PM.PHASEN = [
+  SU.PHASEN = [
     { id: 'vorziehen',  name: 'Vorziehen im Haus', kurz: 'Vorziehen',  icon: '🏠', farbe: 'var(--ph-vorziehen)',  bg: 'var(--ph-vorziehen-bg)' },
     { id: 'direktsaat', name: 'Aussaat ins Freiland', kurz: 'Aussaat',  icon: '🌱', farbe: 'var(--ph-direktsaat)', bg: 'var(--ph-direktsaat-bg)' },
     { id: 'pflanzen',   name: 'Pflanzen / Setzen', kurz: 'Pflanzen',    icon: '🪴', farbe: 'var(--ph-pflanzen)',   bg: 'var(--ph-pflanzen-bg)' },
     { id: 'ernte',      name: 'Ernte',             kurz: 'Ernte',       icon: '🧺', farbe: 'var(--ph-ernte)',      bg: 'var(--ph-ernte-bg)' }
   ];
-  PM.phase = function (id) { return PM.PHASEN.find(function (p) { return p.id === id; }); };
+  SU.phase = function (id) { return SU.PHASEN.find(function (p) { return p.id === id; }); };
 
   /* ---------------- Zeitrechnung ----------------
      Datenformat: Monatszahl. Bei "von" ist eine ganze Zahl der
@@ -34,38 +34,38 @@ window.PM = window.PM || {};
      Intern wird in "Position" gerechnet: 0 = 1. Januar, 12 = 31. Dezember.
   ------------------------------------------------- */
 
-  PM.posVon = function (von) {
+  SU.posVon = function (von) {
     var m = Math.floor(von);
     return (m - 1) + (von % 1 ? 0.5 : 0);
   };
-  PM.posBis = function (bis) {
+  SU.posBis = function (bis) {
     var m = Math.floor(bis);
     return (bis % 1) ? (m - 0.5) : bis;
   };
 
-  PM.labelVon = function (von) {
+  SU.labelVon = function (von) {
     var m = Math.floor(von);
-    return (von % 1 ? 'Mitte ' : 'Anfang ') + PM.MONATE[m - 1];
+    return (von % 1 ? 'Mitte ' : 'Anfang ') + SU.MONATE[m - 1];
   };
-  PM.labelBis = function (bis) {
+  SU.labelBis = function (bis) {
     var m = Math.floor(bis);
-    return (bis % 1 ? 'Mitte ' : 'Ende ') + PM.MONATE[m - 1];
+    return (bis % 1 ? 'Mitte ' : 'Ende ') + SU.MONATE[m - 1];
   };
-  PM.labelZeitraum = function (r) {
+  SU.labelZeitraum = function (r) {
     if (!r) return '';
-    if (PM.labelVon(r.von) === PM.labelBis(r.bis)) return PM.labelVon(r.von);
-    return PM.labelVon(r.von) + ' – ' + PM.labelBis(r.bis);
+    if (SU.labelVon(r.von) === SU.labelBis(r.bis)) return SU.labelVon(r.von);
+    return SU.labelVon(r.von) + ' – ' + SU.labelBis(r.bis);
   };
-  PM.labelZeitraeume = function (liste) {
+  SU.labelZeitraeume = function (liste) {
     if (!liste || !liste.length) return '–';
-    return liste.map(PM.labelZeitraum).join(' · ');
+    return liste.map(SU.labelZeitraum).join(' · ');
   };
   /* Kompakte Fassung für enge Stellen: "Mär – Apr" */
-  PM.labelKurz = function (liste) {
+  SU.labelKurz = function (liste) {
     if (!liste || !liste.length) return '–';
     return liste.map(function (r) {
-      var a = PM.MONATE_KURZ[Math.floor(r.von) - 1];
-      var b = PM.MONATE_KURZ[Math.floor(r.bis) - 1];
+      var a = SU.MONATE_KURZ[Math.floor(r.von) - 1];
+      var b = SU.MONATE_KURZ[Math.floor(r.bis) - 1];
       return a === b ? a : a + '–' + b;
     }).join(', ');
   };
@@ -73,14 +73,14 @@ window.PM = window.PM || {};
   /* Liegt ein Zeitraum (ganz oder teilweise) im Monat m (1–12)?
      Läuft der Zeitraum über den Jahreswechsel (bis liegt vor von,
      z. B. November bis Februar), wird er in zwei Abschnitte zerlegt. */
-  PM.imMonat = function (r, m) {
-    var a = PM.posVon(r.von), b = PM.posBis(r.bis);
+  SU.imMonat = function (r, m) {
+    var a = SU.posVon(r.von), b = SU.posBis(r.bis);
     if (b <= a) return (a < m && 12 > (m - 1)) || (0 < m && b > (m - 1));
     return a < m && b > (m - 1);
   };
-  PM.phaseImMonat = function (pflanze, phaseId, m) {
+  SU.phaseImMonat = function (pflanze, phaseId, m) {
     var liste = (pflanze.zeiten && pflanze.zeiten[phaseId]) || [];
-    return liste.some(function (r) { return PM.imMonat(r, m); });
+    return liste.some(function (r) { return SU.imMonat(r, m); });
   };
 
   /* Ein Zeitraum, der am 1. Januar anfängt, ist in aller Regel keine
@@ -88,7 +88,7 @@ window.PM = window.PM || {};
      Feldsalat, der ab Oktober gesät und bis Mai geerntet wird.
      Solche Abschnitte lösen weder einen Kalendertermin noch einen
      Eintrag unter "beginnt jetzt" aus. */
-  PM.istFortsetzung = function (pflanze, phaseId, r) {
+  SU.istFortsetzung = function (pflanze, phaseId, r) {
     if (r.von !== 1) return false;
     if (r.bis === 12) return true; // ganzjährig, z. B. immergrüne Kräuter
     var liste = (pflanze.zeiten && pflanze.zeiten[phaseId]) || [];
@@ -96,51 +96,51 @@ window.PM = window.PM || {};
   };
 
   /* Beginnt ein Zeitraum in Monat m? Das ist die eigentliche Handlungsaufforderung. */
-  PM.beginntImMonat = function (r, m) {
-    var p = PM.posVon(r.von);
+  SU.beginntImMonat = function (r, m) {
+    var p = SU.posVon(r.von);
     return p >= (m - 1) && p < m;
   };
-  PM.phaseBeginntImMonat = function (pflanze, phaseId, m) {
+  SU.phaseBeginntImMonat = function (pflanze, phaseId, m) {
     var liste = (pflanze.zeiten && pflanze.zeiten[phaseId]) || [];
     return liste.some(function (r) {
-      return PM.beginntImMonat(r, m) && !PM.istFortsetzung(pflanze, phaseId, r);
+      return SU.beginntImMonat(r, m) && !SU.istFortsetzung(pflanze, phaseId, r);
     });
   };
 
   /* Zerlegt einen Zeitraum in zeichenbare Abschnitte auf der Jahresachse.
      Normalfall: ein Abschnitt. Über den Jahreswechsel: zwei. */
-  PM.abschnitte = function (r) {
-    var a = PM.posVon(r.von), b = PM.posBis(r.bis);
+  SU.abschnitte = function (r) {
+    var a = SU.posVon(r.von), b = SU.posBis(r.bis);
     if (b > a) return [[a, b]];
     return [[a, 12], [0, b]].filter(function (x) { return x[1] > x[0]; });
   };
 
   /* Datum aus einer Monatszahl – für Kalendereinträge. */
-  PM.datumVon = function (von, jahr) {
+  SU.datumVon = function (von, jahr) {
     var m = Math.floor(von);
     return new Date(jahr, m - 1, von % 1 ? 15 : 1);
   };
-  PM.datumBis = function (bis, jahr) {
+  SU.datumBis = function (bis, jahr) {
     var m = Math.floor(bis);
     if (bis % 1) return new Date(jahr, m - 1, 15);
     return new Date(jahr, m, 0); // letzter Tag des Monats
   };
 
   /* Heutige Position auf der Zeitachse (0–12) */
-  PM.heutePos = function () {
+  SU.heutePos = function () {
     var d = new Date();
     var tage = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
     return d.getMonth() + (d.getDate() - 1) / tage;
   };
-  PM.heutigerMonat = function () { return new Date().getMonth() + 1; };
+  SU.heutigerMonat = function () { return new Date().getMonth() + 1; };
 
   /* ---------------- Speicher ---------------- */
 
   var SCHLUESSEL = {
-    benutzer: 'pflanzmich.benutzer',
-    sitzung: 'pflanzmich.sitzung',
-    thema: 'pflanzmich.thema',
-    auswahl: function (name) { return 'pflanzmich.auswahl.' + name; }
+    benutzer: 'saatuhr.benutzer',
+    sitzung: 'saatuhr.sitzung',
+    thema: 'saatuhr.thema',
+    auswahl: function (name) { return 'saatuhr.auswahl.' + name; }
   };
 
   function lesen(k, ersatz) {
@@ -176,7 +176,7 @@ window.PM = window.PM || {};
     return 'e' + h1.toString(16) + h2.toString(16);
   }
 
-  PM.hashen = function (passwort, salz) {
+  SU.hashen = function (passwort, salz) {
     var text = salz + '::' + passwort;
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
       return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
@@ -189,18 +189,18 @@ window.PM = window.PM || {};
     return Promise.resolve(einfacherHash(text));
   };
 
-  PM.benutzerListe = function () { return lesen(SCHLUESSEL.benutzer, {}); };
+  SU.benutzerListe = function () { return lesen(SCHLUESSEL.benutzer, {}); };
 
-  PM.registrieren = function (name, passwort) {
+  SU.registrieren = function (name, passwort) {
     name = (name || '').trim();
     if (name.length < 2) return Promise.reject(new Error('Bitte einen Namen mit mindestens 2 Zeichen wählen.'));
     if (name.length > 40) return Promise.reject(new Error('Der Name ist zu lang (höchstens 40 Zeichen).'));
     if ((passwort || '').length < 4) return Promise.reject(new Error('Das Passwort braucht mindestens 4 Zeichen.'));
-    var alle = PM.benutzerListe();
+    var alle = SU.benutzerListe();
     var schluessel = name.toLowerCase();
     if (alle[schluessel]) return Promise.reject(new Error('Diesen Namen gibt es auf diesem Gerät schon. Bitte anmelden oder einen anderen Namen wählen.'));
     var salz = zufallsSalz();
-    return PM.hashen(passwort, salz).then(function (hash) {
+    return SU.hashen(passwort, salz).then(function (hash) {
       alle[schluessel] = { name: name, salz: salz, hash: hash, erstellt: new Date().toISOString() };
       schreiben(SCHLUESSEL.benutzer, alle);
       schreiben(SCHLUESSEL.sitzung, schluessel);
@@ -208,28 +208,28 @@ window.PM = window.PM || {};
     });
   };
 
-  PM.anmelden = function (name, passwort) {
+  SU.anmelden = function (name, passwort) {
     var schluessel = (name || '').trim().toLowerCase();
-    var alle = PM.benutzerListe();
+    var alle = SU.benutzerListe();
     var b = alle[schluessel];
     if (!b) return Promise.reject(new Error('Diesen Namen gibt es auf diesem Gerät nicht. Lege zuerst ein Gartenkonto an.'));
-    return PM.hashen(passwort, b.salz).then(function (hash) {
+    return SU.hashen(passwort, b.salz).then(function (hash) {
       if (hash !== b.hash) throw new Error('Das Passwort stimmt nicht.');
       schreiben(SCHLUESSEL.sitzung, schluessel);
       return b;
     });
   };
 
-  PM.abmelden = function () {
+  SU.abmelden = function () {
     try { localStorage.removeItem(SCHLUESSEL.sitzung); } catch (e) {}
   };
 
-  PM.aktuellerBenutzer = function () {
+  SU.aktuellerBenutzer = function () {
     var s = lesen(SCHLUESSEL.sitzung, null);
     if (!s) return null;
-    return PM.benutzerListe()[s] || null;
+    return SU.benutzerListe()[s] || null;
   };
-  PM.istAngemeldet = function () { return !!PM.aktuellerBenutzer(); };
+  SU.istAngemeldet = function () { return !!SU.aktuellerBenutzer(); };
 
   /* ---------------- Pflanzenauswahl ----------------
      Struktur: { pflanzenId: { menge: 3, notiz: '', seit: '2026-08-26' } }
@@ -239,57 +239,57 @@ window.PM = window.PM || {};
     return lesen(SCHLUESSEL.sitzung, null);
   }
 
-  PM.auswahl = function () {
+  SU.auswahl = function () {
     var s = sitzungsSchluessel();
     if (!s) return {};
     return lesen(SCHLUESSEL.auswahl(s), {});
   };
 
-  PM.auswahlIds = function () { return Object.keys(PM.auswahl()); };
+  SU.auswahlIds = function () { return Object.keys(SU.auswahl()); };
 
-  PM.istAusgewaehlt = function (id) {
-    return Object.prototype.hasOwnProperty.call(PM.auswahl(), id);
+  SU.istAusgewaehlt = function (id) {
+    return Object.prototype.hasOwnProperty.call(SU.auswahl(), id);
   };
 
-  PM.auswahlSetzen = function (id, eintrag) {
+  SU.auswahlSetzen = function (id, eintrag) {
     var s = sitzungsSchluessel();
     if (!s) return false;
-    var a = PM.auswahl();
+    var a = SU.auswahl();
     a[id] = Object.assign({ menge: 1, notiz: '', seit: new Date().toISOString().slice(0, 10) }, a[id] || {}, eintrag || {});
     schreiben(SCHLUESSEL.auswahl(s), a);
-    PM.melden('auswahl-geaendert');
+    SU.melden('auswahl-geaendert');
     return true;
   };
 
-  PM.auswahlEntfernen = function (id) {
+  SU.auswahlEntfernen = function (id) {
     var s = sitzungsSchluessel();
     if (!s) return false;
-    var a = PM.auswahl();
+    var a = SU.auswahl();
     delete a[id];
     schreiben(SCHLUESSEL.auswahl(s), a);
-    PM.melden('auswahl-geaendert');
+    SU.melden('auswahl-geaendert');
     return true;
   };
 
   /* Gibt zurück, ob die Pflanze danach ausgewählt ist. */
-  PM.auswahlUmschalten = function (id) {
-    if (!PM.istAngemeldet()) return null;
-    if (PM.istAusgewaehlt(id)) { PM.auswahlEntfernen(id); return false; }
-    PM.auswahlSetzen(id, {});
+  SU.auswahlUmschalten = function (id) {
+    if (!SU.istAngemeldet()) return null;
+    if (SU.istAusgewaehlt(id)) { SU.auswahlEntfernen(id); return false; }
+    SU.auswahlSetzen(id, {});
     return true;
   };
 
   /* ---------------- Ereignisse ---------------- */
 
   var horcher = {};
-  PM.horchen = function (name, fn) { (horcher[name] = horcher[name] || []).push(fn); };
-  PM.melden = function (name, daten) {
+  SU.horchen = function (name, fn) { (horcher[name] = horcher[name] || []).push(fn); };
+  SU.melden = function (name, daten) {
     (horcher[name] || []).forEach(function (fn) { try { fn(daten); } catch (e) { console.error(e); } });
   };
 
   /* ---------------- Darstellung ---------------- */
 
-  PM.thema = {
+  SU.thema = {
     lesen: function () {
       var t = lesen(SCHLUESSEL.thema, null);
       if (t) return t;
@@ -305,15 +305,15 @@ window.PM = window.PM || {};
       }
     },
     umschalten: function () {
-      PM.thema.setzen(PM.thema.lesen() === 'dunkel' ? 'hell' : 'dunkel');
+      SU.thema.setzen(SU.thema.lesen() === 'dunkel' ? 'hell' : 'dunkel');
     }
   };
   // Thema so früh wie möglich setzen, damit es nicht flackert
-  document.documentElement.setAttribute('data-theme', PM.thema.lesen() === 'dunkel' ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', SU.thema.lesen() === 'dunkel' ? 'dark' : 'light');
 
   /* ---------------- Hilfsmittel ---------------- */
 
-  PM.el = function (tag, attr, kinder) {
+  SU.el = function (tag, attr, kinder) {
     var e = document.createElement(tag);
     if (attr) Object.keys(attr).forEach(function (k) {
       if (k === 'class') e.className = attr[k];
@@ -329,30 +329,30 @@ window.PM = window.PM || {};
     return e;
   };
 
-  PM.escape = function (s) {
+  SU.escape = function (s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
 
-  PM.param = function (name) {
+  SU.param = function (name) {
     return new URLSearchParams(location.search).get(name);
   };
 
   var toastZeit;
-  PM.toast = function (text, dauer) {
+  SU.toast = function (text, dauer) {
     var t = document.querySelector('.toast');
-    if (!t) { t = PM.el('div', { class: 'toast', role: 'status' }); document.body.appendChild(t); }
+    if (!t) { t = SU.el('div', { class: 'toast', role: 'status' }); document.body.appendChild(t); }
     t.textContent = text;
     t.classList.add('sichtbar');
     clearTimeout(toastZeit);
     toastZeit = setTimeout(function () { t.classList.remove('sichtbar'); }, dauer || 2600);
   };
 
-  PM.dateiSpeichern = function (dateiname, inhalt, typ) {
+  SU.dateiSpeichern = function (dateiname, inhalt, typ) {
     var blob = new Blob(['﻿' + inhalt], { type: (typ || 'text/plain') + ';charset=utf-8' });
     var url = URL.createObjectURL(blob);
-    var a = PM.el('a', { href: url, download: dateiname });
+    var a = SU.el('a', { href: url, download: dateiname });
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
@@ -360,11 +360,11 @@ window.PM = window.PM || {};
 
   /* ---------------- Kopfzeile ---------------- */
 
-  PM.kopfAufbauen = function (aktiveSeite) {
+  SU.kopfAufbauen = function (aktiveSeite) {
     var kopf = document.querySelector('[data-kopf]');
     if (!kopf) return;
-    var benutzer = PM.aktuellerBenutzer();
-    var anzahl = PM.auswahlIds().length;
+    var benutzer = SU.aktuellerBenutzer();
+    var anzahl = SU.auswahlIds().length;
 
     var seiten = [
       { id: 'index', href: 'index.html', text: 'Pflanzen' },
@@ -372,35 +372,35 @@ window.PM = window.PM || {};
       { id: 'garten', href: 'garten.html', text: 'Mein Garten' }
     ];
 
-    var nav = PM.el('nav', { class: 'nav', id: 'hauptnavi', 'aria-label': 'Hauptnavigation' },
+    var nav = SU.el('nav', { class: 'nav', id: 'hauptnavi', 'aria-label': 'Hauptnavigation' },
       seiten.map(function (s) {
-        var a = PM.el('a', { href: s.href, class: s.id === aktiveSeite ? 'aktiv' : '' }, [s.text]);
+        var a = SU.el('a', { href: s.href, class: s.id === aktiveSeite ? 'aktiv' : '' }, [s.text]);
         if (s.id === 'garten' && anzahl > 0) {
-          a.appendChild(PM.el('span', { class: 'nav-zahl', text: String(anzahl) }));
+          a.appendChild(SU.el('span', { class: 'nav-zahl', text: String(anzahl) }));
         }
         return a;
       }).concat([
         benutzer
-          ? PM.el('a', {
+          ? SU.el('a', {
               href: '#', onclick: function (e) {
                 e.preventDefault();
-                PM.abmelden();
-                PM.toast('Abgemeldet. Bis bald im Beet!');
+                SU.abmelden();
+                SU.toast('Abgemeldet. Bis bald im Beet!');
                 setTimeout(function () { location.href = 'index.html'; }, 700);
               }
             }, ['Abmelden'])
-          : PM.el('a', { href: 'anmelden.html', class: aktiveSeite === 'anmelden' ? 'aktiv' : '' }, ['Anmelden'])
+          : SU.el('a', { href: 'anmelden.html', class: aktiveSeite === 'anmelden' ? 'aktiv' : '' }, ['Anmelden'])
       ])
     );
 
-    var werkzeuge = PM.el('div', { class: 'kopf-werkzeuge' }, [
-      PM.el('button', {
+    var werkzeuge = SU.el('div', { class: 'kopf-werkzeuge' }, [
+      SU.el('button', {
         class: 'knopf knopf-still knopf-icon', 'data-thema-knopf': '', type: 'button',
-        title: 'Helle oder dunkle Ansicht', onclick: PM.thema.umschalten
-      }, [PM.thema.lesen() === 'dunkel' ? '☀️' : '🌙'])
+        title: 'Helle oder dunkle Ansicht', onclick: SU.thema.umschalten
+      }, [SU.thema.lesen() === 'dunkel' ? '☀️' : '🌙'])
     ]);
 
-    var menue = PM.el('button', {
+    var menue = SU.el('button', {
       class: 'knopf knopf-still knopf-icon menue-knopf', type: 'button',
       'aria-label': 'Menü', 'aria-expanded': 'false', 'aria-controls': 'hauptnavi',
       onclick: function () {
@@ -411,10 +411,10 @@ window.PM = window.PM || {};
     }, ['☰']);
 
     kopf.innerHTML = '';
-    kopf.appendChild(PM.el('div', { class: 'kopf-inner' }, [
-      PM.el('a', { class: 'marke', href: 'index.html' }, [
-        PM.el('span', { class: 'marke-logo', 'aria-hidden': 'true', text: '🌱' }),
-        PM.el('span', { html: 'Pflanz<em>Mich</em>' })
+    kopf.appendChild(SU.el('div', { class: 'kopf-inner' }, [
+      SU.el('a', { class: 'marke', href: 'index.html' }, [
+        SU.el('span', { class: 'marke-logo', 'aria-hidden': 'true', text: '🌱' }),
+        SU.el('span', { html: 'Saat<em>Uhr</em>' })
       ]),
       menue, nav, werkzeuge
     ]));
@@ -428,44 +428,44 @@ window.PM = window.PM || {};
     window.addEventListener('resize', anpassen);
   };
 
-  PM.fussAufbauen = function () {
+  SU.fussAufbauen = function () {
     var f = document.querySelector('[data-fuss]');
     if (!f) return;
     f.innerHTML = '';
-    f.appendChild(PM.el('div', { class: 'fuss-inner' }, [
-      PM.el('span', { html: '<strong>PflanzMich</strong> · Anbaukalender für Selbstversorger' }),
-      PM.el('span', { class: 'fuss-rechts', text: 'Zeitangaben für Deutschland, Klimazone 7–8. Alle Daten bleiben in diesem Browser.' })
+    f.appendChild(SU.el('div', { class: 'fuss-inner' }, [
+      SU.el('span', { html: '<strong>SaatUhr</strong> · Anbaukalender für Selbstversorger' }),
+      SU.el('span', { class: 'fuss-rechts', text: 'Zeitangaben für Deutschland, Klimazone 7–8. Alle Daten bleiben in diesem Browser.' })
     ]));
   };
 
   /* Klick auf ein Merken-Symbol – überall gleiches Verhalten. */
-  PM.merkenBehandeln = function (id, knopf) {
-    if (!PM.istAngemeldet()) {
-      PM.toast('Dafür brauchst du ein Gartenkonto – wird gleich geöffnet.');
+  SU.merkenBehandeln = function (id, knopf) {
+    if (!SU.istAngemeldet()) {
+      SU.toast('Dafür brauchst du ein Gartenkonto – wird gleich geöffnet.');
       setTimeout(function () {
         location.href = 'anmelden.html?weiter=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
       }, 1100);
       return;
     }
-    var jetztDrin = PM.auswahlUmschalten(id);
+    var jetztDrin = SU.auswahlUmschalten(id);
     if (knopf) {
       knopf.setAttribute('aria-pressed', String(jetztDrin));
       knopf.textContent = jetztDrin ? '✓' : '+';
       knopf.title = jetztDrin ? 'Aus meinem Garten entfernen' : 'Zu meinem Garten hinzufügen';
     }
-    PM.toast(jetztDrin ? 'Zu deinem Garten hinzugefügt.' : 'Aus deinem Garten entfernt.');
+    SU.toast(jetztDrin ? 'Zu deinem Garten hinzugefügt.' : 'Aus deinem Garten entfernt.');
   };
 
   /* Zahl der Merkliste in der Kopfzeile aktuell halten */
-  PM.horchen('auswahl-geaendert', function () {
+  SU.horchen('auswahl-geaendert', function () {
     var a = document.querySelector('.nav a[href="garten.html"]');
     if (!a) return;
-    var anzahl = PM.auswahlIds().length;
+    var anzahl = SU.auswahlIds().length;
     var z = a.querySelector('.nav-zahl');
     if (anzahl > 0) {
-      if (!z) { z = PM.el('span', { class: 'nav-zahl' }); a.appendChild(z); }
+      if (!z) { z = SU.el('span', { class: 'nav-zahl' }); a.appendChild(z); }
       z.textContent = String(anzahl);
     } else if (z) { z.remove(); }
   });
 
-})(window.PM);
+})(window.SU);

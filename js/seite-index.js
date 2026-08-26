@@ -1,17 +1,17 @@
 /* ============================================================
-   PflanzMich – Startseite: alle Pflanzen mit Suche und Filter
+   SaatUhr – Startseite: alle Pflanzen mit Suche und Filter
    ============================================================ */
 
-window.PM = window.PM || {};
+window.SU = window.SU || {};
 
-PM.seiteIndex = function (daten) {
+SU.seiteIndex = function (daten) {
   'use strict';
 
   var zustand = {
     suche: '',
     kategorie: 'alle',
     phase: 'alle',
-    monat: PM.heutigerMonat(),
+    monat: SU.heutigerMonat(),
     nurMeine: false,
     sortierung: 'name'
   };
@@ -21,22 +21,22 @@ PM.seiteIndex = function (daten) {
 
   /* ---------- Hero-Zahlen ---------- */
   (function () {
-    var m = PM.heutigerMonat();
+    var m = SU.heutigerMonat();
     var saatJetzt = daten.pflanzen.filter(function (p) {
-      return PM.phaseImMonat(p, 'direktsaat', m) || PM.phaseImMonat(p, 'vorziehen', m);
+      return SU.phaseImMonat(p, 'direktsaat', m) || SU.phaseImMonat(p, 'vorziehen', m);
     }).length;
-    var ernteJetzt = daten.pflanzen.filter(function (p) { return PM.phaseImMonat(p, 'ernte', m); }).length;
+    var ernteJetzt = daten.pflanzen.filter(function (p) { return SU.phaseImMonat(p, 'ernte', m); }).length;
 
     var ziel = document.getElementById('hero-zahlen');
     if (!ziel) return;
     [
       [daten.pflanzen.length, 'Pflanzen im Verzeichnis'],
-      [saatJetzt, 'kannst du im ' + PM.MONATE[m - 1] + ' säen'],
+      [saatJetzt, 'kannst du im ' + SU.MONATE[m - 1] + ' säen'],
       [ernteJetzt, 'stehen jetzt zur Ernte']
     ].forEach(function (z) {
-      ziel.appendChild(PM.el('div', { class: 'hero-zahl' }, [
-        PM.el('b', { text: String(z[0]) }),
-        PM.el('span', { text: z[1] })
+      ziel.appendChild(SU.el('div', { class: 'hero-zahl' }, [
+        SU.el('b', { text: String(z[0]) }),
+        SU.el('span', { text: z[1] })
       ]));
     });
   })();
@@ -44,7 +44,7 @@ PM.seiteIndex = function (daten) {
   /* ---------- Filterleiste ---------- */
   var filterInner = document.getElementById('filter-inner');
 
-  var suchFeld = PM.el('input', {
+  var suchFeld = SU.el('input', {
     class: 'eingabe filter-such', type: 'search',
     placeholder: 'Pflanze suchen – Name oder Stichwort …',
     'aria-label': 'Pflanze suchen'
@@ -55,10 +55,10 @@ PM.seiteIndex = function (daten) {
   });
   filterInner.appendChild(suchFeld);
 
-  var kategoriePillen = PM.el('div', { class: 'pillen' },
+  var kategoriePillen = SU.el('div', { class: 'pillen' },
     [{ id: 'alle', text: 'Alle' }].concat(daten.kategorien.map(function (k) { return { id: k, text: k }; }))
       .map(function (k) {
-        var b = PM.el('button', {
+        var b = SU.el('button', {
           class: 'pille', type: 'button', 'aria-pressed': String(zustand.kategorie === k.id), text: k.text
         });
         b.addEventListener('click', function () {
@@ -72,17 +72,17 @@ PM.seiteIndex = function (daten) {
   );
   filterInner.appendChild(kategoriePillen);
 
-  var phaseWahl = PM.el('select', { class: 'eingabe', 'aria-label': 'Nach Tätigkeit im Monat filtern' }, [
-    PM.el('option', { value: 'alle', text: 'Ganzes Jahr' })
-  ].concat(PM.PHASEN.map(function (ph) {
-    return PM.el('option', { value: ph.id, text: ph.icon + ' ' + ph.name });
+  var phaseWahl = SU.el('select', { class: 'eingabe', 'aria-label': 'Nach Tätigkeit im Monat filtern' }, [
+    SU.el('option', { value: 'alle', text: 'Ganzes Jahr' })
+  ].concat(SU.PHASEN.map(function (ph) {
+    return SU.el('option', { value: ph.id, text: ph.icon + ' ' + ph.name });
   })));
   phaseWahl.style.maxWidth = '215px';
   phaseWahl.addEventListener('change', function () { zustand.phase = phaseWahl.value; monatWahl.disabled = zustand.phase === 'alle'; zeichnen(); });
 
-  var monatWahl = PM.el('select', { class: 'eingabe', 'aria-label': 'Monat wählen', disabled: 'disabled' },
-    PM.MONATE.map(function (m, i) {
-      return PM.el('option', { value: String(i + 1), text: 'im ' + m, selected: (i + 1) === zustand.monat ? 'selected' : null });
+  var monatWahl = SU.el('select', { class: 'eingabe', 'aria-label': 'Monat wählen', disabled: 'disabled' },
+    SU.MONATE.map(function (m, i) {
+      return SU.el('option', { value: String(i + 1), text: 'im ' + m, selected: (i + 1) === zustand.monat ? 'selected' : null });
     })
   );
   monatWahl.style.maxWidth = '150px';
@@ -91,8 +91,8 @@ PM.seiteIndex = function (daten) {
   filterInner.appendChild(phaseWahl);
   filterInner.appendChild(monatWahl);
 
-  if (PM.istAngemeldet()) {
-    var meinePille = PM.el('button', { class: 'pille', type: 'button', 'aria-pressed': 'false', text: '🌱 Nur meine Pflanzen' });
+  if (SU.istAngemeldet()) {
+    var meinePille = SU.el('button', { class: 'pille', type: 'button', 'aria-pressed': 'false', text: '🌱 Nur meine Pflanzen' });
     meinePille.addEventListener('click', function () {
       zustand.nurMeine = !zustand.nurMeine;
       meinePille.setAttribute('aria-pressed', String(zustand.nurMeine));
@@ -101,16 +101,16 @@ PM.seiteIndex = function (daten) {
     filterInner.appendChild(meinePille);
   }
 
-  trefferZahl = PM.el('span', { class: 'treffer-zahl', id: 'treffer-zahl', 'aria-live': 'polite' });
+  trefferZahl = SU.el('span', { class: 'treffer-zahl', id: 'treffer-zahl', 'aria-live': 'polite' });
   filterInner.appendChild(trefferZahl);
 
   /* ---------- Filtern und zeichnen ---------- */
 
   function passt(p) {
     if (zustand.kategorie !== 'alle' && p.kategorie !== zustand.kategorie) return false;
-    if (zustand.nurMeine && !PM.istAusgewaehlt(p.id)) return false;
+    if (zustand.nurMeine && !SU.istAusgewaehlt(p.id)) return false;
 
-    if (zustand.phase !== 'alle' && !PM.phaseImMonat(p, zustand.phase, zustand.monat)) return false;
+    if (zustand.phase !== 'alle' && !SU.phaseImMonat(p, zustand.phase, zustand.monat)) return false;
 
     if (zustand.suche) {
       var heuhaufen = [
@@ -133,9 +133,9 @@ PM.seiteIndex = function (daten) {
     raster.innerHTML = '';
 
     if (!liste.length) {
-      raster.appendChild(PM.leerKasten('🔍', 'Nichts gefunden',
+      raster.appendChild(SU.leerKasten('🔍', 'Nichts gefunden',
         'Für diese Kombination aus Suche und Filtern gibt es keine Pflanze. Setze die Filter zurück oder versuche einen anderen Begriff.',
-        [PM.el('button', {
+        [SU.el('button', {
           class: 'knopf knopf-primaer', type: 'button', text: 'Filter zurücksetzen',
           onclick: function () {
             zustand.suche = ''; zustand.kategorie = 'alle'; zustand.phase = 'alle'; zustand.nurMeine = false;
@@ -155,35 +155,35 @@ PM.seiteIndex = function (daten) {
       liste.forEach(function (p) {
         var zusatz = null;
         if (zustand.phase !== 'alle') {
-          var ph = PM.phase(zustand.phase);
-          var zeitraum = (p.zeiten[zustand.phase] || []).filter(function (r) { return PM.imMonat(r, zustand.monat); })[0];
+          var ph = SU.phase(zustand.phase);
+          var zeitraum = (p.zeiten[zustand.phase] || []).filter(function (r) { return SU.imMonat(r, zustand.monat); })[0];
           if (zeitraum) {
-            zusatz = PM.el('span', {
+            zusatz = SU.el('span', {
               class: 'chip chip-' + ph.id,
-              text: ph.icon + ' ' + PM.labelZeitraum(zeitraum)
+              text: ph.icon + ' ' + SU.labelZeitraum(zeitraum)
             });
           }
         }
-        teil.appendChild(PM.pflanzenKarte(p, { zusatzChip: zusatz }));
+        teil.appendChild(SU.pflanzenKarte(p, { zusatzChip: zusatz }));
       });
       raster.appendChild(teil);
     }
 
     var text = liste.length + (liste.length === 1 ? ' Pflanze' : ' Pflanzen');
     if (zustand.phase !== 'alle') {
-      text += ' · ' + PM.phase(zustand.phase).kurz + ' im ' + PM.MONATE[zustand.monat - 1];
+      text += ' · ' + SU.phase(zustand.phase).kurz + ' im ' + SU.MONATE[zustand.monat - 1];
     }
     trefferZahl.textContent = text;
   }
 
   /* Legende einmal unter die Filterleiste */
   var legendeZiel = document.getElementById('legende');
-  if (legendeZiel) legendeZiel.appendChild(PM.zeitleisteLegende());
+  if (legendeZiel) legendeZiel.appendChild(SU.zeitleisteLegende());
 
   zeichnen();
 
   /* Nach Änderungen an der Auswahl die Merken-Knöpfe neu setzen */
-  PM.horchen('auswahl-geaendert', function () {
+  SU.horchen('auswahl-geaendert', function () {
     if (zustand.nurMeine) zeichnen();
   });
 };

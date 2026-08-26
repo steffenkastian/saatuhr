@@ -1,4 +1,4 @@
-# PflanzMich
+# SaatUhr
 
 Ein Anbaukalender für Selbstversorger. 67 klassische Garten- und Küchenpflanzen mit
 je einer Karteikarte, einer immer gleich aufgebauten Jahresgrafik, persönlicher
@@ -80,11 +80,11 @@ grafischen Jahresüberblick auf der Seite und als eigene `.ics`-Datei:
 
 | Kalender | Inhalt | Datei |
 |---|---|---|
-| 🏠 **Vorsaat** | Anzucht auf der Fensterbank oder im Frühbeet | `pflanzmich-vorsaat-JAHR.ics` |
-| 🌱 **Draußen aussäen** | Direktsaat ins Beet | `pflanzmich-aussaat-JAHR.ics` |
-| 🪴 **Pflanzen und setzen** | Jungpflanzen, Knollen, Gehölze | `pflanzmich-pflanzung-JAHR.ics` |
-| 🧺 **Ernte** | Wann die Ernte üblicherweise beginnt | `pflanzmich-ernte-JAHR.ics` |
-| 🌿 **Pflegeaufgaben** | Ausgeizen, Anhäufeln, Auslichten (Zusatz) | `pflanzmich-pflege-JAHR.ics` |
+| 🏠 **Vorsaat** | Anzucht auf der Fensterbank oder im Frühbeet | `saatuhr-vorsaat-JAHR.ics` |
+| 🌱 **Draußen aussäen** | Direktsaat ins Beet | `saatuhr-aussaat-JAHR.ics` |
+| 🪴 **Pflanzen und setzen** | Jungpflanzen, Knollen, Gehölze | `saatuhr-pflanzung-JAHR.ics` |
+| 🧺 **Ernte** | Wann die Ernte üblicherweise beginnt | `saatuhr-ernte-JAHR.ics` |
+| 🌿 **Pflegeaufgaben** | Ausgeizen, Anhäufeln, Auslichten (Zusatz) | `saatuhr-pflege-JAHR.ics` |
 
 In der Kalender-App lassen sie sich als getrennte Kalender anlegen und einzeln
 ein- und ausblenden – im Februar nur die Vorsaat, im Juli nur die Ernte.
@@ -109,7 +109,7 @@ gesammelten Export – dort geht es nur um wenige Termine.
 ## Aufbau
 
 ```
-PflanzMich/
+SaatUhr/
 ├── index.html, pflanze.html, monat.html, garten.html, anmelden.html
 ├── Seite starten.bat
 ├── css/

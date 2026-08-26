@@ -1,53 +1,53 @@
 /* ============================================================
-   PflanzMich – Anmeldung
+   SaatUhr – Anmeldung
    Konten liegen ausschließlich im localStorage dieses Browsers.
    Das ist kein Schutz vor fremdem Zugriff auf das Gerät, sondern
    trennt mehrere Nutzer am selben Rechner voneinander.
    ============================================================ */
 
-window.PM = window.PM || {};
+window.SU = window.SU || {};
 
-PM.seiteAnmelden = function () {
+SU.seiteAnmelden = function () {
   'use strict';
 
   var inhalt = document.querySelector('[data-inhalt]');
-  var wrap = PM.el('div', { class: 'wrap-schmal' });
+  var wrap = SU.el('div', { class: 'wrap-schmal' });
   inhalt.appendChild(wrap);
 
-  var weiter = PM.param('weiter') || 'garten.html';
+  var weiter = SU.param('weiter') || 'garten.html';
   // Nur Ziele innerhalb der eigenen Seite zulassen
   if (/^[a-zA-Z]+:|^\/\//.test(weiter)) weiter = 'garten.html';
 
-  if (PM.istAngemeldet()) {
-    var b = PM.aktuellerBenutzer();
-    wrap.appendChild(PM.el('div', { style: 'padding:44px 0' }, [
-      PM.leerKasten('🌻', 'Du bist bereits angemeldet',
+  if (SU.istAngemeldet()) {
+    var b = SU.aktuellerBenutzer();
+    wrap.appendChild(SU.el('div', { style: 'padding:44px 0' }, [
+      SU.leerKasten('🌻', 'Du bist bereits angemeldet',
         'Angemeldet als ' + b.name + '.',
         [
-          PM.el('a', { class: 'knopf knopf-primaer', href: 'garten.html', text: 'Zu meinem Garten' }),
-          PM.el('button', {
+          SU.el('a', { class: 'knopf knopf-primaer', href: 'garten.html', text: 'Zu meinem Garten' }),
+          SU.el('button', {
             class: 'knopf knopf-still', type: 'button', text: 'Abmelden',
-            onclick: function () { PM.abmelden(); location.reload(); }
+            onclick: function () { SU.abmelden(); location.reload(); }
           })
         ])
     ]));
     return;
   }
 
-  var modus = Object.keys(PM.benutzerListe()).length ? 'anmelden' : 'neu';
+  var modus = Object.keys(SU.benutzerListe()).length ? 'anmelden' : 'neu';
 
-  var meldung = PM.el('div', { class: 'meldung', role: 'alert' });
-  var nameFeld = PM.el('input', { class: 'eingabe', type: 'text', autocomplete: 'username', placeholder: 'z. B. Steffen', required: 'required' });
-  var passFeld = PM.el('input', { class: 'eingabe', type: 'password', autocomplete: 'current-password', placeholder: '••••••••', required: 'required' });
-  var passFeld2 = PM.el('input', { class: 'eingabe', type: 'password', autocomplete: 'new-password', placeholder: 'Passwort wiederholen' });
-  var wiederholFeld = PM.el('label', { class: 'feld', hidden: 'hidden' }, [
-    PM.el('span', { text: 'Passwort wiederholen' }), passFeld2
+  var meldung = SU.el('div', { class: 'meldung', role: 'alert' });
+  var nameFeld = SU.el('input', { class: 'eingabe', type: 'text', autocomplete: 'username', placeholder: 'z. B. Steffen', required: 'required' });
+  var passFeld = SU.el('input', { class: 'eingabe', type: 'password', autocomplete: 'current-password', placeholder: '••••••••', required: 'required' });
+  var passFeld2 = SU.el('input', { class: 'eingabe', type: 'password', autocomplete: 'new-password', placeholder: 'Passwort wiederholen' });
+  var wiederholFeld = SU.el('label', { class: 'feld', hidden: 'hidden' }, [
+    SU.el('span', { text: 'Passwort wiederholen' }), passFeld2
   ]);
-  var absenden = PM.el('button', { class: 'knopf knopf-primaer', type: 'submit', style: 'width:100%' });
+  var absenden = SU.el('button', { class: 'knopf knopf-primaer', type: 'submit', style: 'width:100%' });
 
-  var reiterAn = PM.el('button', { type: 'button', role: 'tab', text: 'Anmelden' });
-  var reiterNeu = PM.el('button', { type: 'button', role: 'tab', text: 'Konto anlegen' });
-  var untertitel = PM.el('p', { style: 'color:var(--text-muted);margin-top:-6px' });
+  var reiterAn = SU.el('button', { type: 'button', role: 'tab', text: 'Anmelden' });
+  var reiterNeu = SU.el('button', { type: 'button', role: 'tab', text: 'Konto anlegen' });
+  var untertitel = SU.el('p', { style: 'color:var(--text-muted);margin-top:-6px' });
 
   function modusSetzen(m) {
     modus = m;
@@ -65,10 +65,10 @@ PM.seiteAnmelden = function () {
   reiterAn.addEventListener('click', function () { modusSetzen('anmelden'); });
   reiterNeu.addEventListener('click', function () { modusSetzen('neu'); });
 
-  var formular = PM.el('form', { novalidate: 'novalidate' }, [
+  var formular = SU.el('form', { novalidate: 'novalidate' }, [
     meldung,
-    PM.el('label', { class: 'feld' }, [PM.el('span', { text: 'Name' }), nameFeld]),
-    PM.el('label', { class: 'feld' }, [PM.el('span', { text: 'Passwort' }), passFeld]),
+    SU.el('label', { class: 'feld' }, [SU.el('span', { text: 'Name' }), nameFeld]),
+    SU.el('label', { class: 'feld' }, [SU.el('span', { text: 'Passwort' }), passFeld]),
     wiederholFeld,
     absenden
   ]);
@@ -88,9 +88,9 @@ PM.seiteAnmelden = function () {
         fehler('Die beiden Passwörter stimmen nicht überein.');
         return;
       }
-      arbeit = PM.registrieren(name, pass);
+      arbeit = SU.registrieren(name, pass);
     } else {
-      arbeit = PM.anmelden(name, pass);
+      arbeit = SU.anmelden(name, pass);
     }
 
     arbeit.then(function (b) {
@@ -108,16 +108,16 @@ PM.seiteAnmelden = function () {
     }
   });
 
-  wrap.appendChild(PM.el('div', { class: 'karte anmelde-karte' }, [
-    PM.el('div', { class: 'karte-innen', style: 'padding:28px' }, [
-      PM.el('div', { style: 'text-align:center;margin-bottom:20px' }, [
-        PM.el('div', { style: 'font-size:38px;line-height:1', 'aria-hidden': 'true', text: '🌱' }),
-        PM.el('h1', { style: 'font-size:1.5rem;margin:10px 0 6px', text: 'Dein Gartenkonto' })
+  wrap.appendChild(SU.el('div', { class: 'karte anmelde-karte' }, [
+    SU.el('div', { class: 'karte-innen', style: 'padding:28px' }, [
+      SU.el('div', { style: 'text-align:center;margin-bottom:20px' }, [
+        SU.el('div', { style: 'font-size:38px;line-height:1', 'aria-hidden': 'true', text: '🌱' }),
+        SU.el('h1', { style: 'font-size:1.5rem;margin:10px 0 6px', text: 'Dein Gartenkonto' })
       ]),
-      PM.el('div', { class: 'reiter', role: 'tablist' }, [reiterAn, reiterNeu]),
+      SU.el('div', { class: 'reiter', role: 'tablist' }, [reiterAn, reiterNeu]),
       untertitel,
       formular,
-      PM.el('p', {
+      SU.el('p', {
         class: 'hinweis-text',
         style: 'margin-top:18px;text-align:center',
         text: 'Konto und Auswahl werden nur in diesem Browser gespeichert. Es werden keine Daten an einen Server übertragen – dafür sind sie auf einem anderen Gerät auch nicht verfügbar.'

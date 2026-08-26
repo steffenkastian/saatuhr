@@ -1,14 +1,14 @@
 /* ============================================================
-   PflanzMich – Datenzugriff
+   SaatUhr – Datenzugriff
    Quelle ist immer data/pflanzen.json. Wird die Seite direkt
    von der Festplatte geöffnet (file://), blockiert der Browser
    fetch() auf lokale Dateien – dann greift data/pflanzen-fallback.js,
    das aus derselben JSON erzeugt wird (tools/fallback-bauen.js).
    ============================================================ */
 
-window.PM = window.PM || {};
+window.SU = window.SU || {};
 
-(function (PM) {
+(function (SU) {
   'use strict';
 
   var speicher = null;
@@ -38,7 +38,7 @@ window.PM = window.PM || {};
   }
 
   /* Lädt die Pflanzendaten. Gibt ein Promise auf das aufbereitete Objekt zurück. */
-  PM.datenLaden = function () {
+  SU.datenLaden = function () {
     if (speicher) return Promise.resolve(speicher);
     if (laufend) return laufend;
 
@@ -72,11 +72,11 @@ window.PM = window.PM || {};
 
   /* Bequemer Einstieg für die Seitenskripte: lädt die Daten, baut
      Kopf- und Fußzeile und ruft dann die Seitenfunktion auf. */
-  PM.seiteStarten = function (seitenId, fn) {
+  SU.seiteStarten = function (seitenId, fn) {
     function los() {
-      PM.kopfAufbauen(seitenId);
-      PM.fussAufbauen();
-      PM.datenLaden().then(function (daten) {
+      SU.kopfAufbauen(seitenId);
+      SU.fussAufbauen();
+      SU.datenLaden().then(function (daten) {
         try { fn(daten); }
         catch (e) {
           console.error(e);
@@ -97,11 +97,11 @@ window.PM = window.PM || {};
 
   function fehlerZeigen(text) {
     var ziel = document.querySelector('[data-inhalt]') || document.body;
-    var box = PM.el('div', { class: 'wrap' }, [
-      PM.el('div', { class: 'leer' }, [
-        PM.el('span', { class: 'leer-emoji', text: '🥀' }),
-        PM.el('h3', { text: 'Da fehlt etwas' }),
-        PM.el('p', { text: text })
+    var box = SU.el('div', { class: 'wrap' }, [
+      SU.el('div', { class: 'leer' }, [
+        SU.el('span', { class: 'leer-emoji', text: '🥀' }),
+        SU.el('h3', { text: 'Da fehlt etwas' }),
+        SU.el('p', { text: text })
       ])
     ]);
     ziel.innerHTML = '';
@@ -112,21 +112,21 @@ window.PM = window.PM || {};
 
   /* Alles, was in einem Monat für eine Pflanzenliste ansteht.
      Ergebnis: { phasen: {vorziehen:[…], …}, aufgaben:[…] } */
-  PM.monatsplan = function (pflanzen, monat) {
+  SU.monatsplan = function (pflanzen, monat) {
     var plan = { monat: monat, phasen: {}, aufgaben: [], laufend: {} };
 
-    PM.PHASEN.forEach(function (ph) {
+    SU.PHASEN.forEach(function (ph) {
       plan.phasen[ph.id] = [];
       plan.laufend[ph.id] = [];
     });
 
     pflanzen.forEach(function (p) {
-      PM.PHASEN.forEach(function (ph) {
+      SU.PHASEN.forEach(function (ph) {
         var liste = (p.zeiten && p.zeiten[ph.id]) || [];
         var beginnt = liste.filter(function (r) {
-          return PM.beginntImMonat(r, monat) && !PM.istFortsetzung(p, ph.id, r);
+          return SU.beginntImMonat(r, monat) && !SU.istFortsetzung(p, ph.id, r);
         });
-        var laeuft = liste.filter(function (r) { return PM.imMonat(r, monat); });
+        var laeuft = liste.filter(function (r) { return SU.imMonat(r, monat); });
 
         if (beginnt.length) {
           plan.phasen[ph.id].push({ pflanze: p, zeitraum: beginnt[0], startet: true });
@@ -136,20 +136,20 @@ window.PM = window.PM || {};
       });
 
       (p.aufgaben || []).forEach(function (a) {
-        if (PM.imMonat(a, monat)) plan.aufgaben.push({ pflanze: p, aufgabe: a });
+        if (SU.imMonat(a, monat)) plan.aufgaben.push({ pflanze: p, aufgabe: a });
       });
     });
 
     // Innerhalb einer Phase nach Startzeitpunkt sortieren, dann alphabetisch
     Object.keys(plan.phasen).forEach(function (k) {
       plan.phasen[k].sort(function (a, b) {
-        var d = PM.posVon(a.zeitraum.von) - PM.posVon(b.zeitraum.von);
+        var d = SU.posVon(a.zeitraum.von) - SU.posVon(b.zeitraum.von);
         return d !== 0 ? d : a.pflanze.name.localeCompare(b.pflanze.name, 'de');
       });
       plan.laufend[k].sort(function (a, b) { return a.pflanze.name.localeCompare(b.pflanze.name, 'de'); });
     });
     plan.aufgaben.sort(function (a, b) {
-      var d = PM.posVon(a.aufgabe.von) - PM.posVon(b.aufgabe.von);
+      var d = SU.posVon(a.aufgabe.von) - SU.posVon(b.aufgabe.von);
       return d !== 0 ? d : a.pflanze.name.localeCompare(b.pflanze.name, 'de');
     });
 
@@ -157,11 +157,11 @@ window.PM = window.PM || {};
   };
 
   /* Wie viele Einträge hat ein Monat? Für die Punkte in der Monatsnavigation. */
-  PM.monatsGewicht = function (pflanzen, monat) {
-    var plan = PM.monatsplan(pflanzen, monat);
+  SU.monatsGewicht = function (pflanzen, monat) {
+    var plan = SU.monatsplan(pflanzen, monat);
     var n = plan.aufgaben.length;
-    PM.PHASEN.forEach(function (ph) { n += plan.phasen[ph.id].length; });
+    SU.PHASEN.forEach(function (ph) { n += plan.phasen[ph.id].length; });
     return n;
   };
 
-})(window.PM);
+})(window.SU);

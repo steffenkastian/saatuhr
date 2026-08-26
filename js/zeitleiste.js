@@ -1,14 +1,14 @@
 /* ============================================================
-   PflanzMich – Zeitleiste
+   SaatUhr – Zeitleiste
    Eine einzige Funktion zeichnet den Jahresverlauf jeder Pflanze.
    Dadurch sieht die Darstellung auf der Übersicht, der Steckbrief-
    seite, im Monatsplan und in "Mein Garten" immer gleich aus:
    dieselben vier Zeilen, dieselbe Reihenfolge, dieselben Farben.
    ============================================================ */
 
-window.PM = window.PM || {};
+window.SU = window.SU || {};
 
-(function (PM) {
+(function (SU) {
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
@@ -31,9 +31,9 @@ window.PM = window.PM || {};
   /* Baut die Textbeschreibung, die Screenreader vorlesen. */
   function beschreibung(pflanze) {
     var teile = [pflanze.name + ' – Jahresverlauf.'];
-    PM.PHASEN.forEach(function (ph) {
+    SU.PHASEN.forEach(function (ph) {
       var liste = (pflanze.zeiten && pflanze.zeiten[ph.id]) || [];
-      if (liste.length) teile.push(ph.name + ': ' + PM.labelZeitraeume(liste) + '.');
+      if (liste.length) teile.push(ph.name + ': ' + SU.labelZeitraeume(liste) + '.');
     });
     return teile.join(' ');
   }
@@ -44,10 +44,10 @@ window.PM = window.PM || {};
    * @param {Object} opt      { groesse: 'voll'|'mittel'|'kompakt', heute: bool, phasen: [ids] }
    * @returns {SVGElement}
    */
-  PM.zeitleiste = function (pflanze, opt) {
+  SU.zeitleiste = function (pflanze, opt) {
     opt = opt || {};
     var m = MASSE[opt.groesse || 'voll'] || MASSE.voll;
-    var phasen = PM.PHASEN.filter(function (p) {
+    var phasen = SU.PHASEN.filter(function (p) {
       return !opt.phasen || opt.phasen.indexOf(p.id) !== -1;
     });
 
@@ -90,7 +90,7 @@ window.PM = window.PM || {};
         x: x(mo + 0.5), y: m.oben - 8,
         style: 'font-size:' + m.monatText + 'px'
       });
-      t.textContent = m.buchstaben ? PM.MONATE_BUCHSTABE[mo] : PM.MONATE_KURZ[mo];
+      t.textContent = m.buchstaben ? SU.MONATE_BUCHSTABE[mo] : SU.MONATE_KURZ[mo];
       svg.appendChild(t);
     }
 
@@ -112,7 +112,7 @@ window.PM = window.PM || {};
       var y = m.oben + i * m.zeile + (m.zeile - m.balken) / 2;
       var liste = (pflanze.zeiten && pflanze.zeiten[ph.id]) || [];
       liste.forEach(function (r) {
-        PM.abschnitte(r).forEach(function (ab) {
+        SU.abschnitte(r).forEach(function (ab) {
           var rect = sv('rect', {
             class: 'zl-balken',
             x: x(ab[0]), y: y,
@@ -121,7 +121,7 @@ window.PM = window.PM || {};
             fill: ph.farbe
           });
           var titel = sv('title');
-          titel.textContent = ph.name + ': ' + PM.labelZeitraum(r);
+          titel.textContent = ph.name + ': ' + SU.labelZeitraum(r);
           rect.appendChild(titel);
           svg.appendChild(rect);
         });
@@ -130,7 +130,7 @@ window.PM = window.PM || {};
 
     /* --- Heute-Markierung --- */
     if (opt.heute !== false) {
-      var hp = PM.heutePos();
+      var hp = SU.heutePos();
       svg.appendChild(sv('line', {
         class: 'zl-heute', x1: x(hp), x2: x(hp), y1: m.oben - 6, y2: hoehe - 3
       }));
@@ -146,31 +146,31 @@ window.PM = window.PM || {};
    * Legende zur Zeitleiste. Wird überall dort gesetzt, wo Platz ist.
    * @param {Object} opt { heute: bool }
    */
-  PM.zeitleisteLegende = function (opt) {
+  SU.zeitleisteLegende = function (opt) {
     opt = opt || {};
-    var kinder = PM.PHASEN.map(function (ph) {
-      return PM.el('span', { class: 'legende-eintrag' }, [
-        PM.el('span', { class: 'legende-punkt', style: 'background:' + ph.farbe }),
+    var kinder = SU.PHASEN.map(function (ph) {
+      return SU.el('span', { class: 'legende-eintrag' }, [
+        SU.el('span', { class: 'legende-punkt', style: 'background:' + ph.farbe }),
         ph.name
       ]);
     });
     if (opt.heute !== false) {
-      kinder.push(PM.el('span', { class: 'legende-eintrag' }, [
-        PM.el('span', {
+      kinder.push(SU.el('span', { class: 'legende-eintrag' }, [
+        SU.el('span', {
           class: 'legende-punkt',
           style: 'background:transparent;border-left:2.5px dashed var(--erde);border-radius:0;width:3px'
         }),
         'heute'
       ]));
     }
-    return PM.el('div', { class: 'legende' }, kinder);
+    return SU.el('div', { class: 'legende' }, kinder);
   };
 
   /**
    * Zeitleiste eines ganzen Beets: eine Zeile je Pflanze, in der
    * jede Phase als Balken übereinanderliegt. Für "Mein Garten".
    */
-  PM.beetLeiste = function (pflanzen, opt) {
+  SU.beetLeiste = function (pflanzen, opt) {
     opt = opt || {};
     var links = 132, rechts = 10, oben = 22, zeile = 22, balken = 5, luecke = 1;
     var breite = 760;
@@ -196,7 +196,7 @@ window.PM = window.PM || {};
     }
     for (var mo = 0; mo < 12; mo++) {
       var t = sv('text', { class: 'zl-monat-text', x: x(mo + 0.5), y: oben - 8 });
-      t.textContent = PM.MONATE_KURZ[mo];
+      t.textContent = SU.MONATE_KURZ[mo];
       svg.appendChild(t);
     }
 
@@ -205,24 +205,24 @@ window.PM = window.PM || {};
 
       svg.appendChild(sv('rect', {
         class: 'zl-spur', x: links, y: yBasis, width: innen,
-        height: PM.PHASEN.length * (balken + luecke) - luecke, rx: 3
+        height: SU.PHASEN.length * (balken + luecke) - luecke, rx: 3
       }));
 
       var name = sv('text', { class: 'zl-zeilen-text', x: 0, y: yBasis + 12 });
       name.textContent = (p.emoji ? p.emoji + ' ' : '') + p.name;
       svg.appendChild(name);
 
-      PM.PHASEN.forEach(function (ph, pi) {
+      SU.PHASEN.forEach(function (ph, pi) {
         var y = yBasis + pi * (balken + luecke);
         ((p.zeiten && p.zeiten[ph.id]) || []).forEach(function (r) {
-          PM.abschnitte(r).forEach(function (ab) {
+          SU.abschnitte(r).forEach(function (ab) {
             var rect = sv('rect', {
               class: 'zl-balken', x: x(ab[0]), y: y,
               width: Math.max((ab[1] - ab[0]) * spalte, 3), height: balken, rx: 2,
               fill: ph.farbe
             });
             var titel = sv('title');
-            titel.textContent = p.name + ' – ' + ph.name + ': ' + PM.labelZeitraum(r);
+            titel.textContent = p.name + ' – ' + ph.name + ': ' + SU.labelZeitraum(r);
             rect.appendChild(titel);
             svg.appendChild(rect);
           });
@@ -230,11 +230,11 @@ window.PM = window.PM || {};
       });
     });
 
-    var hp = PM.heutePos();
+    var hp = SU.heutePos();
     svg.appendChild(sv('line', { class: 'zl-heute', x1: x(hp), x2: x(hp), y1: oben - 6, y2: hoehe - 4 }));
     svg.appendChild(sv('circle', { class: 'zl-heute-punkt', cx: x(hp), cy: oben - 7, r: 2.6 }));
 
     return svg;
   };
 
-})(window.PM);
+})(window.SU);

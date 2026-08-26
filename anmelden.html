@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anmelden – PflanzMich</title>
+  <title>Anmelden – SaatUhr</title>
   <meta name="description" content="Melde dich an, um deine Wunschpflanzen zu speichern und Termine in deinen Kalender zu übernehmen.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
@@ -23,9 +23,9 @@
     // Diese Seite kommt ohne die Pflanzendaten aus.
     (function () {
       function los() {
-        PM.kopfAufbauen('anmelden');
-        PM.fussAufbauen();
-        PM.seiteAnmelden();
+        SU.kopfAufbauen('anmelden');
+        SU.fussAufbauen();
+        SU.seiteAnmelden();
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los);
       else los();

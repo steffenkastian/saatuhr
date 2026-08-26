@@ -1,5 +1,5 @@
 /* ============================================================
-   PflanzMich – Kalenderexport
+   SaatUhr – Kalenderexport
    Erzeugt eine .ics-Datei nach RFC 5545. Die Datei lässt sich in
    Google Kalender, Outlook, Apple Kalender, Thunderbird und
    jede andere Kalender-App importieren.
@@ -9,9 +9,9 @@
    sie doppelt anzulegen.
    ============================================================ */
 
-window.PM = window.PM || {};
+window.SU = window.SU || {};
 
-(function (PM) {
+(function (SU) {
   'use strict';
 
   /* ---------------- Formatierung ---------------- */
@@ -65,7 +65,7 @@ window.PM = window.PM || {};
       kategorie: 'Anzucht',
       einleitung: function (p, r) {
         return 'Zeit, ' + p.name + ' auf der Fensterbank oder im Frühbeet vorzuziehen.\n' +
-          'Anzuchtfenster: ' + PM.labelZeitraum(r) + '.';
+          'Anzuchtfenster: ' + SU.labelZeitraum(r) + '.';
       }
     },
     direktsaat: {
@@ -73,7 +73,7 @@ window.PM = window.PM || {};
       kategorie: 'Aussaat',
       einleitung: function (p, r) {
         return 'Direktsaat von ' + p.name + ' ins Beet.\n' +
-          'Saatfenster: ' + PM.labelZeitraum(r) + '.';
+          'Saatfenster: ' + SU.labelZeitraum(r) + '.';
       }
     },
     pflanzen: {
@@ -82,7 +82,7 @@ window.PM = window.PM || {};
       einleitung: function (p, r) {
         return (p.mehrjaehrig ? 'Pflanzzeit für ' : 'Jungpflanzen von ') + p.name +
           (p.mehrjaehrig ? '.' : ' ins Beet setzen.') + '\n' +
-          'Pflanzfenster: ' + PM.labelZeitraum(r) + '.';
+          'Pflanzfenster: ' + SU.labelZeitraum(r) + '.';
       }
     },
     ernte: {
@@ -90,7 +90,7 @@ window.PM = window.PM || {};
       kategorie: 'Ernte',
       einleitung: function (p, r) {
         return 'Ab jetzt ist bei ' + p.name + ' mit der Ernte zu rechnen.\n' +
-          'Erntezeit: ' + PM.labelZeitraum(r) + '.\n' + (p.ernteinfo || '');
+          'Erntezeit: ' + SU.labelZeitraum(r) + '.\n' + (p.ernteinfo || '');
       }
     }
   };
@@ -111,7 +111,7 @@ window.PM = window.PM || {};
    * @param {Array} pflanzen
    * @param {Object} opt { jahr, phasen: ['vorziehen',…], aufgaben: bool }
    */
-  PM.termineSammeln = function (pflanzen, opt) {
+  SU.termineSammeln = function (pflanzen, opt) {
     opt = opt || {};
     var jahr = opt.jahr || new Date().getFullYear();
     var phasen = opt.phasen || ['vorziehen', 'direktsaat', 'pflanzen', 'ernte'];
@@ -126,9 +126,9 @@ window.PM = window.PM || {};
         liste.forEach(function (r, i) {
           // Abschnitte, die nur die Fortsetzung aus dem Vorjahr sind,
           // ergeben keinen sinnvollen Termin am 1. Januar.
-          if (PM.istFortsetzung(p, phaseId, r)) return;
+          if (SU.istFortsetzung(p, phaseId, r)) return;
 
-          var start = PM.datumVon(r.von, jahr);
+          var start = SU.datumVon(r.von, jahr);
           var text = [vorlage.einleitung(p, r)];
 
           if (phaseId !== 'ernte') {
@@ -136,10 +136,10 @@ window.PM = window.PM || {};
             if (s.length) text.push('\n' + s.join('\n'));
           }
           if (p.tipps && p.tipps.length) text.push('\nTipp: ' + p.tipps[0]);
-          text.push('\n— PflanzMich');
+          text.push('\n— SaatUhr');
 
           termine.push({
-            uid: 'pflanzmich-' + p.id + '-' + phaseId + '-' + i + '-' + jahr,
+            uid: 'saatuhr-' + p.id + '-' + phaseId + '-' + i + '-' + jahr,
             datum: start,
             titel: vorlage.titel(p),
             beschreibung: text.join('\n').replace(/\n{3,}/g, '\n\n').trim(),
@@ -154,10 +154,10 @@ window.PM = window.PM || {};
       if (opt.aufgaben) {
         (p.aufgaben || []).forEach(function (a, i) {
           termine.push({
-            uid: 'pflanzmich-' + p.id + '-aufgabe' + i + '-' + jahr,
-            datum: PM.datumVon(a.von, jahr),
+            uid: 'saatuhr-' + p.id + '-aufgabe' + i + '-' + jahr,
+            datum: SU.datumVon(a.von, jahr),
             titel: '🌿 ' + p.name + ': ' + a.titel,
-            beschreibung: a.text + '\n\nZeitraum: ' + PM.labelZeitraum(a) + '\n— PflanzMich',
+            beschreibung: a.text + '\n\nZeitraum: ' + SU.labelZeitraum(a) + '\n— SaatUhr',
             kategorie: 'Pflege',
             pflanzeId: p.id,
             pflanzeName: p.name,
@@ -176,10 +176,10 @@ window.PM = window.PM || {};
   /* ---------------- ICS bauen ---------------- */
 
   /**
-   * @param {Array} termine  aus PM.termineSammeln
+   * @param {Array} termine  aus SU.termineSammeln
    * @param {Object} opt     { name, erinnerungTage }
    */
-  PM.icsBauen = function (termine, opt) {
+  SU.icsBauen = function (termine, opt) {
     opt = opt || {};
     var jetzt = alsZeitstempel(new Date());
     var vorlauf = opt.erinnerungTage === undefined ? 2 : opt.erinnerungTage;
@@ -187,12 +187,12 @@ window.PM = window.PM || {};
     var z = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//PflanzMich//Anbaukalender//DE',
+      'PRODID:-//SaatUhr//Anbaukalender//DE',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
-      'X-WR-CALNAME:' + maskieren(opt.name || 'PflanzMich – Mein Gartenjahr'),
+      'X-WR-CALNAME:' + maskieren(opt.name || 'SaatUhr – Mein Gartenjahr'),
       'X-WR-TIMEZONE:Europe/Berlin',
-      'X-WR-CALDESC:' + maskieren('Aussaat-, Pflanz- und Erntetermine aus PflanzMich')
+      'X-WR-CALDESC:' + maskieren('Aussaat-, Pflanz- und Erntetermine aus SaatUhr')
     ];
 
     termine.forEach(function (t) {
@@ -200,15 +200,15 @@ window.PM = window.PM || {};
       ende.setDate(ende.getDate() + 1); // ganztägig: DTEND ist der Folgetag
 
       z.push('BEGIN:VEVENT');
-      z.push('UID:' + t.uid + '@pflanzmich.local');
+      z.push('UID:' + t.uid + '@saatuhr.local');
       z.push('DTSTAMP:' + jetzt);
       z.push('DTSTART;VALUE=DATE:' + alsDatum(t.datum));
       z.push('DTEND;VALUE=DATE:' + alsDatum(ende));
       z.push('SUMMARY:' + maskieren(t.titel));
       z.push('DESCRIPTION:' + maskieren(t.beschreibung));
-      z.push('CATEGORIES:' + maskieren('PflanzMich,' + t.kategorie));
+      z.push('CATEGORIES:' + maskieren('SaatUhr,' + t.kategorie));
       z.push('TRANSP:TRANSPARENT');
-      z.push('X-PFLANZMICH-ID:' + t.pflanzeId);
+      z.push('X-SAATUHR-ID:' + t.pflanzeId);
 
       if (vorlauf !== null && vorlauf >= 0) {
         z.push('BEGIN:VALARM');
@@ -227,42 +227,42 @@ window.PM = window.PM || {};
   /**
    * Baut die Datei und startet den Download.
    */
-  PM.kalenderHerunterladen = function (pflanzen, opt) {
+  SU.kalenderHerunterladen = function (pflanzen, opt) {
     opt = opt || {};
-    var termine = PM.termineSammeln(pflanzen, opt);
+    var termine = SU.termineSammeln(pflanzen, opt);
     if (!termine.length) {
-      PM.toast('Für diese Auswahl gibt es keine Termine.');
+      SU.toast('Für diese Auswahl gibt es keine Termine.');
       return 0;
     }
     var jahr = opt.jahr || new Date().getFullYear();
-    var ics = PM.icsBauen(termine, {
-      name: opt.name || ('PflanzMich – Gartenjahr ' + jahr),
+    var ics = SU.icsBauen(termine, {
+      name: opt.name || ('SaatUhr – Gartenjahr ' + jahr),
       erinnerungTage: opt.erinnerungTage
     });
-    PM.dateiSpeichern(opt.dateiname || ('pflanzmich-gartenjahr-' + jahr + '.ics'), ics, 'text/calendar');
+    SU.dateiSpeichern(opt.dateiname || ('saatuhr-gartenjahr-' + jahr + '.ics'), ics, 'text/calendar');
     return termine.length;
   };
 
   /**
    * Einzelne Pflanze in den Kalender – von der Steckbriefseite aus.
    */
-  PM.pflanzeInKalender = function (pflanze, opt) {
+  SU.pflanzeInKalender = function (pflanze, opt) {
     opt = opt || {};
     var jahr = opt.jahr || new Date().getFullYear();
-    return PM.kalenderHerunterladen([pflanze], {
+    return SU.kalenderHerunterladen([pflanze], {
       jahr: jahr,
       phasen: opt.phasen,
       aufgaben: opt.aufgaben !== false,
-      name: 'PflanzMich – ' + pflanze.name + ' ' + jahr,
-      dateiname: 'pflanzmich-' + pflanze.id + '-' + jahr + '.ics'
+      name: 'SaatUhr – ' + pflanze.name + ' ' + jahr,
+      dateiname: 'saatuhr-' + pflanze.id + '-' + jahr + '.ics'
     });
   };
 
   /* Vorschlag für das Kalenderjahr: solange noch etwas vom Jahr übrig
      ist, das laufende – ab November das kommende. */
-  PM.vorschlagJahr = function () {
+  SU.vorschlagJahr = function () {
     var d = new Date();
     return d.getMonth() >= 10 ? d.getFullYear() + 1 : d.getFullYear();
   };
 
-})(window.PM);
+})(window.SU);

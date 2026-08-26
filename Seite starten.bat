@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title PflanzMich
+title SaatUhr
 
 echo.
-echo   PflanzMich wird gestartet ...
+echo   SaatUhr wird gestartet ...
 echo.
 
 cd /d "%~dp0"
